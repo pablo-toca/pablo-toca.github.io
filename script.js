@@ -3,56 +3,187 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const uiText = {
+    es: {
+      imagesHeading: 'IMÁGENES Y FIGURAS DEL PROYECTO',
+      videosHeading: 'VÍDEOS / PRUEBAS DEL PROTOTIPO',
+      toolsHeading: 'HERRAMIENTAS Y TECNOLOGÍAS',
+      linksHeading: 'RECURSOS EXTERNOS',
+      langAria: 'Cambiar idioma a inglés'
+    },
+    en: {
+      imagesHeading: 'PROJECT IMAGES / FIGURES',
+      videosHeading: 'VIDEOS / PROTOTYPE TESTS',
+      toolsHeading: 'TOOLS & TECHNOLOGIES',
+      linksHeading: 'EXTERNAL RESOURCES',
+      langAria: 'Switch language to Spanish'
+    }
+  };
+
   const projects = {
     mrgfus: {
-      num:'01', category:'MEDICAL IMAGING · NEUROENGINEERING', title:'MRgFUS Thalamotomy',
-      description:'Análisis de imagen posoperatorio de tres pacientes con temblor esencial tratados mediante ultrasonidos focalizados guiados por resonancia magnética. El objetivo fue estudiar la evolución de las lesiones y su relación con la mejoría clínica.',
-      blocks:[
-        {title:'PROJECT OVERVIEW',text:'Preprocesamiento de RM T1 y T2 (alineación AC-PC, normalización a MNI con SPM12 y corregistro), segmentación manual de lesiones en ITK-SNAP y análisis de volumen y solape con el VIM mediante los atlas Morel y DISTAL. También se compararon los resultados con la evolución clínica en la escala CRST.'},
-        {title:'KEY FINDINGS',text:'En el lado tratado, el temblor (CRST A+B) mejoró una media del 80 % (rango 60–92 %). Las lesiones pasaron de 128–496 mm³ en el momento del tratamiento a 11–34 mm³ en el seguimiento. Con solo tres pacientes, los resultados se interpretan como observaciones descriptivas.'}
-      ],
-      images:[
-        ['mrgfus-pipeline.png','Flujo de procesado de imagen y flujo clínico.'],
-        ['mrgfus-mejora-6-meses.png','Mejora clínica relativa a los seis meses.'],
-        ['mrgfus-evolucion-crst.png','Evolución de CRST A+B en el lado tratado.'],
-        ['mrgfus-solape-vim.jpg','Solape entre la lesión y el VIM del atlas.']
-      ],
-      tags:['MATLAB','SPM12','ITK-SNAP','MRIcron']
+      num: '01',
+      title: 'MRgFUS Thalamotomy',
+      tags: ['MATLAB', 'SPM12', 'ITK-SNAP', 'MRIcron'],
+      es: {
+        category: 'IMAGEN MÉDICA · NEUROINGENIERÍA',
+        description: 'Análisis de imagen posoperatorio de tres pacientes con temblor esencial tratados mediante ultrasonidos focalizados guiados por resonancia magnética. El objetivo fue estudiar la evolución de las lesiones y su relación con la mejoría clínica.',
+        blocks: [
+          {
+            title: 'RESUMEN DEL PROYECTO',
+            text: 'Preprocesamiento de RM T1 y T2 (alineación AC-PC, normalización a MNI con SPM12 y corregistro), segmentación manual de lesiones en ITK-SNAP y análisis de volumen y solape con el VIM mediante los atlas Morel y DISTAL. También se compararon los resultados con la evolución clínica en la escala CRST.'
+          },
+          {
+            title: 'PRINCIPALES HALLAZGOS',
+            text: 'En el lado tratado, el temblor (CRST A+B) mejoró una media del 80 % (rango 60–92 %). Las lesiones pasaron de 128–496 mm³ en el momento del tratamiento a 11–34 mm³ en el seguimiento. Con solo tres pacientes, los resultados se interpretan como observaciones descriptivas.'
+          }
+        ],
+        images: [
+          ['mrgfus-pipeline.png', 'Flujo de procesado de imagen y flujo clínico.'],
+          ['mrgfus-mejora-6-meses.png', 'Mejora clínica relativa a los seis meses.'],
+          ['mrgfus-evolucion-crst.png', 'Evolución de CRST A+B en el lado tratado.'],
+          ['mrgfus-solape-vim.jpg', 'Solape entre la lesión y el VIM del atlas.']
+        ]
+      },
+      en: {
+        category: 'MEDICAL IMAGING · NEUROENGINEERING',
+        description: 'Post-operative imaging analysis of three essential tremor patients treated with magnetic resonance-guided focused ultrasound. The goal was to study lesion evolution and its relationship with clinical improvement.',
+        blocks: [
+          {
+            title: 'PROJECT OVERVIEW',
+            text: 'Preprocessing of T1 and T2 MRI scans (AC-PC alignment, MNI normalization with SPM12 and coregistration), manual lesion segmentation in ITK-SNAP, and volume and overlap analysis with the VIM using the Morel and DISTAL atlases. Results were also compared against clinical progression on the CRST scale.'
+          },
+          {
+            title: 'KEY FINDINGS',
+            text: 'On the treated side, tremor (CRST A+B) improved by an average of 80% (range 60–92%). Lesions shrank from 128–496 mm³ at treatment time to 11–34 mm³ at follow-up. With only three patients, results are interpreted as descriptive observations.'
+          }
+        ],
+        images: [
+          ['mrgfus-pipeline.png', 'Image processing and clinical workflow pipeline.'],
+          ['mrgfus-mejora-6-meses.png', 'Relative clinical improvement at six months.'],
+          ['mrgfus-evolucion-crst.png', 'CRST A+B progression on the treated side.'],
+          ['mrgfus-solape-vim.jpg', 'Overlap between the lesion and the atlas VIM.']
+        ]
+      }
     },
     eye: {
-      num:'02', category:'COMPUTER VISION · ACCESSIBILITY', title:'Eye Tracker',
-      description:'Control del ordenador sin manos utilizando una webcam. El cursor sigue la mirada, el doble parpadeo funciona como clic izquierdo, el parpadeo largo como clic derecho y la inclinación de la cabeza permite cambiar el volumen.',
-      blocks:[
-        {title:'HOW IT WORKS',text:'El sistema utiliza MediaPipe para detectar landmarks faciales e iris, estima la dirección de la mirada y aplica filtrado para reducir el movimiento involuntario. También incorpora calibración, detección de postura y un sistema de atracción del cursor hacia botones y enlaces.'},
-        {title:'CURRENT PERFORMANCE',text:'Con una webcam convencional y buena iluminación, el error medio observado es de aproximadamente 100 px, frente a unos 30 px en dispositivos dedicados. El objetivo actual es reducir el ruido sin depender de cámaras infrarrojas.'}
-      ],
-      images:[], tags:['PYTHON','MEDIAPIPE','OPENCV','UI AUTOMATION'],
-      links:[['GitHub repository','https://github.com/pablo-toca/Eye-Tracker']]
+      num: '02',
+      title: 'Eye Tracker',
+      tags: ['PYTHON', 'MEDIAPIPE', 'OPENCV', 'UI AUTOMATION'],
+      es: {
+        category: 'VISIÓN POR COMPUTADOR · ACCESIBILIDAD',
+        description: 'Control del ordenador sin manos utilizando una webcam. El cursor sigue la mirada, el doble parpadeo funciona como clic izquierdo, el parpadeo largo como clic derecho y la inclinación de la cabeza permite cambiar el volumen.',
+        blocks: [
+          {
+            title: 'CÓMO FUNCIONA',
+            text: 'El sistema utiliza MediaPipe para detectar landmarks faciales e iris, estima la dirección de la mirada y aplica filtrado para reducir el movimiento involuntario. También incorpora calibración, detección de postura y un sistema de atracción del cursor hacia botones y enlaces.'
+          },
+          {
+            title: 'RENDIMIENTO ACTUAL',
+            text: 'Con una webcam convencional y buena iluminación, el error medio observado es de aproximadamente 100 px, frente a unos 30 px en dispositivos dedicados. El objetivo actual es reducir el ruido sin depender de cámaras infrarrojas.'
+          }
+        ],
+        images: [],
+        links: [['Repositorio en GitHub', 'https://github.com/pablo-toca/Eye-Tracker']],
+        note: 'Las capturas y vídeos de demostración del Eye Tracker todavía no están incluidos en los archivos actuales del portfolio.'
+      },
+      en: {
+        category: 'COMPUTER VISION · ACCESSIBILITY',
+        description: 'Hands-free computer control using a standard webcam. The cursor follows gaze, a double blink triggers left click, a long blink triggers right click, and head tilt adjusts system volume.',
+        blocks: [
+          {
+            title: 'HOW IT WORKS',
+            text: 'The system uses MediaPipe to detect facial and iris landmarks, estimates gaze direction, and applies filtering to reduce involuntary jitter. It also includes calibration, head-pose detection, and cursor snapping toward buttons and links.'
+          },
+          {
+            title: 'CURRENT PERFORMANCE',
+            text: 'With a standard webcam and good lighting, the observed average error is around 100 px, compared to roughly 30 px on dedicated hardware. The current goal is to cut down noise without relying on infrared cameras.'
+          }
+        ],
+        images: [],
+        links: [['GitHub repository', 'https://github.com/pablo-toca/Eye-Tracker']],
+        note: 'Screenshots and demo videos for the Eye Tracker are not yet included in the current portfolio files.'
+      }
     },
     biotech: {
-      num:'03', category:'WEB DEVELOPMENT · BIOTECHNOLOGY', title:'Deusto BioTech Lab',
-      description:'Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto, con el objetivo de presentar sus líneas de investigación, recursos y equipamiento.',
-      blocks:[{title:'SCOPE',text:'La web reúne áreas como análisis de señales biomédicas, neuroingeniería, rehabilitación y captura de movimiento, además de información sobre el equipamiento disponible en el laboratorio.'}],
-      images:[], tags:['WORDPRESS','WEB DESIGN','BIOMEDICAL ENGINEERING'],
-      links:[['Visit laboratory website','https://biotech.deusto.es/']]
+      num: '03',
+      title: 'Deusto BioTech Lab',
+      tags: ['WORDPRESS', 'WEB DESIGN', 'BIOMEDICAL ENGINEERING'],
+      es: {
+        category: 'DESARROLLO WEB · BIOTECNOLOGÍA',
+        description: 'Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto, con el objetivo de presentar sus líneas de investigación, recursos y equipamiento.',
+        blocks: [
+          {
+            title: 'ALCANCE',
+            text: 'La web reúne áreas como análisis de señales biomédicas, neuroingeniería, rehabilitación y captura de movimiento, además de información sobre el equipamiento disponible en el laboratorio.'
+          }
+        ],
+        images: [],
+        links: [['Visitar la web del laboratorio', 'https://biotech.deusto.es/']]
+      },
+      en: {
+        category: 'WEB DEVELOPMENT · BIOTECHNOLOGY',
+        description: 'Design and development of the University of Deusto biotechnology laboratory website to showcase its research lines, resources and equipment.',
+        blocks: [
+          {
+            title: 'SCOPE',
+            text: 'The website brings together areas such as biomedical signal analysis, neuroengineering, rehabilitation and motion capture, along with details on the equipment available in the lab.'
+          }
+        ],
+        images: [],
+        links: [['Visit laboratory website', 'https://biotech.deusto.es/']]
+      }
     },
     pedal: {
-      num:'04', category:'ANALOG ELECTRONICS · PROTOTYPING', title:'Guitar Distortion Pedal',
-      description:'Diseño y montaje de un pedal de distorsión analógico para guitarra eléctrica. El circuito combina dos etapas de ganancia con amplificadores operacionales, clipping asimétrico y controles de tono y volumen.',
-      blocks:[
-        {title:'CIRCUIT DESIGN',text:'Dos etapas de ganancia con amplificadores operacionales, recorte asimétrico mediante diodos y LEDs, control de tono y volumen y un buffer de salida con JFET. El circuito se simuló en PSpice y se validó módulo a módulo en protoboard con generador de funciones y osciloscopio.'},
-        {title:'WHAT I LEARNED',text:'La versión soldada en placa perforada no llegó a funcionar. Diagnosticar problemas reales como puentes de soldadura no deseados y tolerancias de componentes fue una parte importante del aprendizaje.'}
-      ],
-      images:[
-        ['pedal-osciloscopio.jpg','Señal de entrada y salida distorsionada en el osciloscopio.'],
-        ['pedal-placa.jpg','Circuito montado sobre placa perforada.']
-      ],
-      videos:[
-        ['pedal-video-4914.mp4','Prueba del circuito en protoboard.','pedal-video-4914-poster.jpg'],
-        ['pedal-video-4915.mp4','Otra prueba del circuito.','pedal-video-4915-poster.jpg']
-      ],
-      tags:['PSPICE','LM358','JFET','ANALOG CIRCUITS'],
-      links:[['Read project report (PDF)','memoria-pedal-distorsion.pdf']]
+      num: '04',
+      title: 'Guitar Distortion Pedal',
+      tags: ['PSPICE', 'LM358', 'JFET', 'ANALOG CIRCUITS'],
+      es: {
+        category: 'ELECTRÓNICA ANALÓGICA · PROTOTIPADO',
+        description: 'Diseño y montaje de un pedal de distorsión analógico para guitarra eléctrica. El circuito combina dos etapas de ganancia con amplificadores operacionales, clipping asimétrico y controles de tono y volumen.',
+        blocks: [
+          {
+            title: 'DISEÑO DEL CIRCUITO',
+            text: 'Dos etapas de ganancia con amplificadores operacionales, recorte asimétrico mediante diodos y LEDs, control de tono y volumen y un buffer de salida con JFET. El circuito se simuló en PSpice y se validó módulo a módulo en protoboard con generador de funciones y osciloscopio.'
+          },
+          {
+            title: 'QUÉ APRENDÍ',
+            text: 'La versión soldada en placa perforada no llegó a funcionar. Diagnosticar problemas reales como puentes de soldadura no deseados y tolerancias de componentes fue una parte importante del aprendizaje.'
+          }
+        ],
+        images: [
+          ['pedal-osciloscopio.jpg', 'Señal de entrada y salida distorsionada en el osciloscopio.'],
+          ['pedal-placa.jpg', 'Circuito montado sobre placa perforada.']
+        ],
+        videos: [
+          ['pedal-video-4914.mp4', 'Prueba del circuito en protoboard.', 'pedal-video-4914-poster.jpg'],
+          ['pedal-video-4915.mp4', 'Otra prueba del circuito.', 'pedal-video-4915-poster.jpg']
+        ],
+        links: [['Leer memoria del proyecto (PDF)', 'memoria-pedal-distorsion.pdf']]
+      },
+      en: {
+        category: 'ANALOG ELECTRONICS · PROTOTYPING',
+        description: 'Design and build of an analog distortion pedal for electric guitar. The circuit combines two op-amp gain stages, asymmetric clipping, and tone and volume controls.',
+        blocks: [
+          {
+            title: 'CIRCUIT DESIGN',
+            text: 'Two op-amp gain stages, asymmetric diode/LED clipping, tone and volume controls, and a JFET output buffer. The circuit was simulated in PSpice and validated stage by stage on a breadboard using a function generator and oscilloscope.'
+          },
+          {
+            title: 'WHAT I LEARNED',
+            text: 'The soldered perfboard version did not end up working. Diagnosing real-world issues such as unintended solder bridges and component tolerances was a key part of the learning process.'
+          }
+        ],
+        images: [
+          ['pedal-osciloscopio.jpg', 'Input and distorted output signal on the oscilloscope.'],
+          ['pedal-placa.jpg', 'Circuit assembled on a perfboard.']
+        ],
+        videos: [
+          ['pedal-video-4914.mp4', 'Circuit test on the breadboard.', 'pedal-video-4914-poster.jpg'],
+          ['pedal-video-4915.mp4', 'Additional circuit test.', 'pedal-video-4915-poster.jpg']
+        ],
+        links: [['Read project report (PDF)', 'memoria-pedal-distorsion.pdf']]
+      }
     }
   };
 
@@ -64,52 +195,57 @@
   let language = 'es';
 
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
   function renderProject(key) {
     const project = projects[key];
     if (!project || !overlay) return;
+    const content = project[language];
+    const labels = uiText[language];
+    const wasOpen = overlay.classList.contains('open');
+
     activeProject = key;
-    lastFocused = document.activeElement;
+    if (!wasOpen) lastFocused = document.activeElement;
+
     $('#panelNumber').textContent = project.num;
     $('#panelCount').textContent = `${project.num} / 04`;
-    $('#panelCategory').textContent = project.category;
+    $('#panelCategory').textContent = content.category;
     $('#panelTitle').textContent = project.title;
-    $('#panelDescription').textContent = project.description;
+    $('#panelDescription').textContent = content.description;
 
-    let html = project.blocks.map(block =>
+    let html = content.blocks.map(block =>
       `<section class="detail-block"><h3>${escapeHTML(block.title)}</h3><p>${escapeHTML(block.text)}</p></section>`
     ).join('');
 
-    if (project.images?.length) {
-      html += `<section class="detail-block"><h3>PROJECT IMAGES / FIGURES</h3><div class="detail-gallery">${
-        project.images.map(([src, caption]) =>
-          `<figure><img src="${escapeHTML(src)}" alt="${escapeHTML(caption)}" loading="lazy"><figcaption>${escapeHTML(caption)}</figcaption></figure>`
+    if (content.images?.length) {
+      html += `<section class="detail-block"><h3>${escapeHTML(labels.imagesHeading)}</h3><div class="detail-gallery">${
+        content.images.map(([src, caption]) =>
+          `<figure><img src="${escapeHTML(src)}" alt="${escapeHTML(caption)}" loading="lazy" tabindex="0" role="button"><figcaption>${escapeHTML(caption)}</figcaption></figure>`
         ).join('')
       }</div></section>`;
     }
-    if (project.videos?.length) {
-      html += `<section class="detail-block"><h3>VIDEOS / PROTOTYPE TESTS</h3><div class="detail-gallery">${
-        project.videos.map(([src, caption, poster]) =>
+    if (content.videos?.length) {
+      html += `<section class="detail-block"><h3>${escapeHTML(labels.videosHeading)}</h3><div class="detail-gallery">${
+        content.videos.map(([src, caption, poster]) =>
           `<figure><video controls playsinline preload="metadata" poster="${escapeHTML(poster)}"><source src="${escapeHTML(src)}" type="video/mp4"></video><figcaption>${escapeHTML(caption)}</figcaption></figure>`
         ).join('')
       }</div></section>`;
     }
     if (project.tags?.length) {
-      html += `<section class="detail-block"><h3>TOOLS & TECHNOLOGIES</h3><div class="detail-tags">${
+      html += `<section class="detail-block"><h3>${escapeHTML(labels.toolsHeading)}</h3><div class="detail-tags">${
         project.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join('')
       }</div></section>`;
     }
-    if (project.links?.length) {
-      html += `<section class="detail-block"><h3>EXTERNAL RESOURCES</h3><div class="detail-links">${
-        project.links.map(([label, url]) =>
+    if (content.links?.length) {
+      html += `<section class="detail-block"><h3>${escapeHTML(labels.linksHeading)}</h3><div class="detail-links">${
+        content.links.map(([label, url]) =>
           `<a href="${escapeHTML(url)}" target="_blank" rel="noopener">${escapeHTML(label)} ↗</a>`
         ).join('')
       }</div></section>`;
     }
-    if (key === 'eye') {
-      html += `<div class="empty-note">Las capturas y vídeos de demostración del Eye Tracker todavía no están incluidos en los archivos actuales del portfolio.</div>`;
+    if (content.note) {
+      html += `<div class="empty-note">${escapeHTML(content.note)}</div>`;
     }
 
     panelContent.innerHTML = html;
@@ -117,7 +253,7 @@
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('locked');
     if (panelScroll) panelScroll.scrollTop = 0;
-    $('#closePanel')?.focus();
+    if (!wasOpen) $('#closePanel')?.focus();
   }
 
   function closeProject() {
@@ -131,6 +267,11 @@
 
   $$('[data-open]').forEach(button => {
     button.addEventListener('click', () => renderProject(button.dataset.open));
+    button.addEventListener('pointermove', event => {
+      const rect = button.getBoundingClientRect();
+      button.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      button.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    });
   });
   $('#closePanel')?.addEventListener('click', closeProject);
   $$('[data-close]').forEach(element => element.addEventListener('click', closeProject));
@@ -160,7 +301,7 @@
   });
   $$('.main-nav a').forEach(link => link.addEventListener('click', closeMenu));
 
-  // Preserve inline emphasis in translated headings.
+  // Full ES/EN language switcher
   const languageButton = $('#language');
   function setLanguage(next) {
     language = next;
@@ -168,70 +309,689 @@
     $$('[data-es][data-en]').forEach(element => {
       element.innerHTML = element.dataset[next];
     });
-    if (languageButton) languageButton.innerHTML = `${next === 'es' ? 'EN' : 'ES'} <span>↗</span>`;
+    if (languageButton) {
+      languageButton.innerHTML = `${next === 'es' ? 'EN' : 'ES'} <span>↗</span>`;
+      languageButton.setAttribute('aria-label', uiText[next].langAria);
+    }
+    if (overlay?.classList.contains('open')) {
+      renderProject(activeProject);
+    }
   }
   languageButton?.addEventListener('click', () => setLanguage(language === 'es' ? 'en' : 'es'));
 
   // Project image lightbox
   const lightbox = $('#lightbox');
   const lightboxImage = $('#lightboxImage');
-  function closeLightbox() {
-    lightbox?.classList.remove('open');
-    lightbox?.setAttribute('aria-hidden', 'true');
-  }
-  panelContent?.addEventListener('click', event => {
-    const image = event.target.closest('.detail-gallery img');
+  function openLightbox(image) {
     if (!image || !lightbox || !lightboxImage) return;
     lightboxImage.src = image.src;
     lightboxImage.alt = image.alt;
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
+    $('#lightboxClose')?.focus();
+  }
+  function closeLightbox() {
+    if (!lightbox?.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    if (lightboxImage) {
+      lightboxImage.src = '';
+      lightboxImage.alt = '';
+    }
+  }
+  panelContent?.addEventListener('click', event => {
+    const image = event.target.closest('.detail-gallery img');
+    if (image) openLightbox(image);
+  });
+  panelContent?.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const image = event.target.closest('.detail-gallery img');
+    if (image) {
+      event.preventDefault();
+      openLightbox(image);
+    }
   });
   $('#lightboxClose')?.addEventListener('click', closeLightbox);
   lightbox?.addEventListener('click', event => {
     if (event.target === lightbox) closeLightbox();
   });
 
-  // Decorative eye-landmark mesh in the Eye Tracker project artwork.
-  const dots = $('#cardMeshDots');
-  const lines = $('#cardMeshLines');
-  const eyeArt = $('.eye-demo');
-  if (dots && lines) {
-    const pts = [];
-    for (let y = 35; y <= 190; y += 17) {
-      for (let x = 35; x <= 325; x += 17) {
-        const nx = (x - 180) / 150, ny = (y - 112) / 92;
-        if (nx * nx + ny * ny < 1) pts.push({x, y});
-      }
-    }
-    pts.forEach((point, index) => {
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circle.setAttribute('cx', point.x);
-      circle.setAttribute('cy', point.y);
-      circle.setAttribute('r', index % 5 === 0 ? '2.1' : '1.35');
-      dots.append(circle);
-      pts.slice(index + 1).forEach(other => {
-        const distance = Math.hypot(point.x - other.x, point.y - other.y);
-        if (distance < 25) {
-          const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          line.setAttribute('d', `M${point.x},${point.y} L${other.x},${other.y}`);
-          lines.append(line);
+  // Subtle scroll reveal
+  const reveals = $$('.reveal');
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('visible'));
+  } else {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
       });
-    });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
   }
-  if (eyeArt) {
-    eyeArt.addEventListener('pointermove', event => {
-      const rect = eyeArt.getBoundingClientRect();
-      const dx = ((event.clientX - rect.left) / rect.width - .5) * 9;
-      const dy = ((event.clientY - rect.top) / rect.height - .5) * 6;
-      ['pupilLeft', 'pupilRight'].forEach(id => {
-        const pupil = $('#' + id);
-        pupil?.setAttribute('transform', `translate(${dx} ${dy})`);
+
+  // High-precision MediaPipe-inspired Face & Iris Tracker canvas
+  const canvas = $('#faceTrackerCanvas');
+  const gazeHud = $('#gazeHud');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const container = canvas.parentElement;
+
+    // Normalized anatomical landmarks (x, y, z depth for 3D parallax)
+    const jaw = [
+      [-0.78, -0.22, 0.1], [-0.74, 0.08, 0.18], [-0.63, 0.38, 0.25],
+      [-0.44, 0.65, 0.34], [-0.22, 0.84, 0.42], [0, 0.91, 0.46],
+      [0.22, 0.84, 0.42], [0.44, 0.65, 0.34], [0.63, 0.38, 0.25],
+      [0.74, 0.08, 0.18], [0.78, -0.22, 0.1]
+    ];
+    const forehead = [
+      [-0.72, -0.48, 0.16], [-0.52, -0.74, 0.24], [-0.26, -0.88, 0.3],
+      [0, -0.92, 0.32], [0.26, -0.88, 0.3], [0.52, -0.74, 0.24], [0.72, -0.48, 0.16]
+    ];
+    const contour = [...forehead, ...jaw.slice().reverse()];
+
+    const leftBrow = [[-0.56, -0.32, 0.55], [-0.41, -0.41, 0.64], [-0.24, -0.38, 0.66], [-0.12, -0.31, 0.62]];
+    const rightBrow = leftBrow.map(([x, y, z]) => [-x, y, z]);
+
+    const noseBridge = [[0, -0.36, 0.72], [0, -0.14, 0.86], [0, 0.09, 0.98], [0, 0.23, 0.92]];
+    const noseBase = [[-0.17, 0.24, 0.74], [-0.08, 0.28, 0.85], [0, 0.29, 0.88], [0.08, 0.28, 0.85], [0.17, 0.24, 0.74]];
+
+    const upperLip = [[-0.29, 0.49, 0.62], [-0.14, 0.45, 0.72], [0, 0.47, 0.75], [0.14, 0.45, 0.72], [0.29, 0.49, 0.62]];
+    const lowerLip = [[-0.29, 0.49, 0.62], [-0.14, 0.58, 0.7], [0, 0.61, 0.73], [0.14, 0.58, 0.7], [0.29, 0.49, 0.62]];
+
+    const cheeks = [
+      [-0.52, 0.08, 0.52], [-0.36, 0.22, 0.64],
+      [0.52, 0.08, 0.52], [0.36, 0.22, 0.64]
+    ];
+
+    const state = {
+      tx: 0, ty: 0, // target normalized pointer (-1..1)
+      cx: 0, cy: 0, // smoothed gaze
+      hover: false,
+      blink: 0,     // 0 = open, 1 = closed
+      nextBlink: 2.2,
+      blinkPhase: -1,
+      time: 0
+    };
+
+    let width = 320, height = 172, dpr = 1;
+    function resize() {
+      const rect = container.getBoundingClientRect();
+      width = Math.max(120, rect.width);
+      height = Math.max(100, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resize).observe(container);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+
+    container.addEventListener('pointermove', event => {
+      const rect = container.getBoundingClientRect();
+      state.tx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+      state.ty = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+      state.hover = true;
+    });
+    container.addEventListener('pointerleave', () => {
+      state.hover = false;
+    });
+    container.addEventListener('pointerdown', () => {
+      if (state.blinkPhase < 0) state.blinkPhase = 0;
+    });
+
+    const project = (pt, centerX, centerY, scale) => {
+      const [x, y, z] = pt;
+      const depthShiftX = state.cx * 11 * z;
+      const depthShiftY = state.cy * 7 * z;
+      return [
+        centerX + x * scale * 0.92 + depthShiftX,
+        centerY + y * scale + depthShiftY
+      ];
+    };
+
+    const drawPolyline = (pts, centerX, centerY, scale, closed = false) => {
+      ctx.beginPath();
+      pts.forEach((pt, idx) => {
+        const [px, py] = project(pt, centerX, centerY, scale);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       });
+      if (closed) ctx.closePath();
+      ctx.stroke();
+    };
+
+    const drawEdge = (a, b, centerX, centerY, scale) => {
+      const [ax, ay] = project(a, centerX, centerY, scale);
+      const [bx, by] = project(b, centerX, centerY, scale);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    };
+
+    function drawEye(side, centerX, centerY, scale, openFactor) {
+      const ex = side * 0.34;
+      const ey = -0.14;
+      const ez = 0.72;
+      const [cx, cy] = project([ex, ey, ez], centerX, centerY, scale);
+      const rx = scale * 0.165;
+      const ry = Math.max(1.2, scale * 0.088 * openFactor);
+
+      // Subtle outer glow
+      const glow = ctx.createRadialGradient(cx, cy, 1, cx, cy, rx * 1.45);
+      glow.addColorStop(0, 'rgba(167, 196, 181, 0.16)');
+      glow.addColorStop(1, 'rgba(167, 196, 181, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rx * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Almond eyelid contour + clip
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx - rx, cy);
+      ctx.quadraticCurveTo(cx, cy - ry * 1.7, cx + rx, cy);
+      ctx.quadraticCurveTo(cx, cy + ry * 1.55, cx - rx, cy);
+      ctx.closePath();
+
+      ctx.fillStyle = 'rgba(20, 20, 18, 0.92)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.85)';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      ctx.clip();
+
+      // Iris & pupil
+      const gx = state.cx * rx * 0.38;
+      const gy = state.cy * Math.min(ry, scale * 0.085) * 0.42;
+      const ix = cx + gx;
+      const iy = cy + gy;
+      const ir = scale * 0.072;
+
+      const irisGrad = ctx.createRadialGradient(ix, iy, ir * 0.18, ix, iy, ir);
+      irisGrad.addColorStop(0, '#071119');
+      irisGrad.addColorStop(0.45, '#2b4c3f');
+      irisGrad.addColorStop(0.82, '#7fa693');
+      irisGrad.addColorStop(1, 'rgba(127, 166, 147, 0.35)');
+      ctx.fillStyle = irisGrad;
+      ctx.beginPath();
+      ctx.arc(ix, iy, ir, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Precision iris ring ticks
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.7)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.arc(ix, iy, ir * 0.86, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Pupil
+      ctx.fillStyle = '#04090f';
+      ctx.beginPath();
+      ctx.arc(ix, iy, ir * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Specular highlight
+      ctx.fillStyle = 'rgba(250, 246, 238, 0.92)';
+      ctx.beginPath();
+      ctx.arc(ix - ir * 0.28, iy - ir * 0.28, ir * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Corner tracking reticle ticks around iris
+      const bracketR = rx * 1.18;
+      const bLen = 4;
+      ctx.strokeStyle = 'rgba(224, 98, 62, 0.48)';
+      ctx.lineWidth = 1;
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+        const bx = cx + sx * bracketR;
+        const by = cy + sy * (scale * 0.125);
+        ctx.beginPath();
+        ctx.moveTo(bx, by - sy * bLen);
+        ctx.lineTo(bx, by);
+        ctx.lineTo(bx - sx * bLen, by);
+        ctx.stroke();
+      });
+
+      // Tiny landmark dots at eye corners
+      ctx.fillStyle = '#e8e1d3';
+      [cx - rx, cx + rx].forEach(px => {
+        ctx.beginPath();
+        ctx.arc(px, cy, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      return [ix, iy];
+    }
+
+    function drawFrame(dt) {
+      state.time += dt;
+
+      // Gentle autonomous gaze scan when idle
+      if (!state.hover && !reducedMotion) {
+        state.tx = Math.sin(state.time * 0.85) * 0.52;
+        state.ty = Math.cos(state.time * 0.55) * 0.34;
+      }
+
+      // Smooth exponential damping
+      const lerp = reducedMotion ? 1 : 0.12;
+      state.cx += (state.tx - state.cx) * lerp;
+      state.cy += (state.ty - state.cy) * lerp;
+
+      // Natural blinking
+      if (!reducedMotion) {
+        state.nextBlink -= dt;
+        if (state.nextBlink <= 0 && state.blinkPhase < 0) {
+          state.blinkPhase = 0;
+          state.nextBlink = 3.2 + Math.random() * 2.4;
+        }
+        if (state.blinkPhase >= 0) {
+          state.blinkPhase += dt * 7.5;
+          if (state.blinkPhase >= Math.PI) {
+            state.blink = 0;
+            state.blinkPhase = -1;
+          } else {
+            state.blink = Math.sin(state.blinkPhase);
+          }
+        }
+      }
+      const openFactor = 1 - state.blink * 0.92;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const centerX = width * 0.5;
+      const centerY = height * 0.49;
+      const scale = Math.min(width * 0.31, height * 0.43);
+
+      // Subtle camera frame guides
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.09)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(centerX, 8); ctx.lineTo(centerX, height - 8);
+      ctx.moveTo(14, centerY); ctx.lineTo(width - 14, centerY);
+      ctx.stroke();
+
+      // Delicate triangulation mesh
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.16)';
+      ctx.lineWidth = 0.8;
+      drawPolyline(contour, centerX, centerY, scale, true);
+
+      // Cross-face structural lines (MediaPipe style)
+      drawEdge(forehead[1], leftBrow[1], centerX, centerY, scale);
+      drawEdge(forehead[3], noseBridge[0], centerX, centerY, scale);
+      drawEdge(forehead[5], rightBrow[1], centerX, centerY, scale);
+      drawEdge(leftBrow[3], noseBridge[0], centerX, centerY, scale);
+      drawEdge(rightBrow[3], noseBridge[0], centerX, centerY, scale);
+      drawEdge(leftBrow[0], cheeks[0], centerX, centerY, scale);
+      drawEdge(rightBrow[0], cheeks[2], centerX, centerY, scale);
+      drawEdge(cheeks[0], cheeks[1], centerX, centerY, scale);
+      drawEdge(cheeks[2], cheeks[3], centerX, centerY, scale);
+      drawEdge(cheeks[1], noseBase[0], centerX, centerY, scale);
+      drawEdge(cheeks[3], noseBase[4], centerX, centerY, scale);
+      drawEdge(cheeks[1], upperLip[0], centerX, centerY, scale);
+      drawEdge(cheeks[3], upperLip[4], centerX, centerY, scale);
+      drawEdge(jaw[2], cheeks[0], centerX, centerY, scale);
+      drawEdge(jaw[8], cheeks[2], centerX, centerY, scale);
+      drawEdge(jaw[4], lowerLip[1], centerX, centerY, scale);
+      drawEdge(jaw[6], lowerLip[3], centerX, centerY, scale);
+      drawEdge(jaw[5], lowerLip[2], centerX, centerY, scale);
+
+      // Feature contours
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.38)';
+      ctx.lineWidth = 1;
+      drawPolyline(leftBrow, centerX, centerY, scale);
+      drawPolyline(rightBrow, centerX, centerY, scale);
+      drawPolyline(noseBridge, centerX, centerY, scale);
+      drawPolyline(noseBase, centerX, centerY, scale);
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.3)';
+      drawPolyline(upperLip, centerX, centerY, scale);
+      drawPolyline(lowerLip, centerX, centerY, scale);
+
+      // Landmark nodes
+      const allPts = [...contour, ...leftBrow, ...rightBrow, ...noseBridge, ...noseBase, ...upperLip, ...lowerLip, ...cheeks];
+      ctx.fillStyle = 'rgba(232, 225, 211, 0.65)';
+      allPts.forEach(pt => {
+        const [px, py] = project(pt, centerX, centerY, scale);
+        ctx.beginPath();
+        ctx.arc(px, py, 1.25, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Eyes with iris tracking
+      const leftIris = drawEye(-1, centerX, centerY, scale, openFactor);
+      const rightIris = drawEye(1, centerX, centerY, scale, openFactor);
+
+      // Faint gaze vector converging toward target point
+      const targetX = centerX + state.cx * (width * 0.34);
+      const targetY = centerY + state.cy * (height * 0.28);
+      ctx.strokeStyle = 'rgba(167, 196, 181, 0.16)';
+      ctx.lineWidth = 0.85;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(leftIris[0], leftIris[1]);
+      ctx.lineTo(targetX, targetY);
+      ctx.moveTo(rightIris[0], rightIris[1]);
+      ctx.lineTo(targetX, targetY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Small gaze lock dot
+      ctx.strokeStyle = 'rgba(224, 98, 62, 0.68)';
+      ctx.beginPath();
+      ctx.arc(targetX, targetY, 4.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#e0623e';
+      ctx.beginPath();
+      ctx.arc(targetX, targetY, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Update telemetry HUD
+      if (gazeHud) {
+        gazeHud.textContent = `IRIS ${state.cx >= 0 ? '+' : ''}${state.cx.toFixed(2)}, ${state.cy >= 0 ? '+' : ''}${state.cy.toFixed(2)}`;
+      }
+    }
+
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      drawFrame(dt);
+      if (!reducedMotion) requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // 3D Procedural Brain & VIM Stereotactic Target animation (MRgFUS card)
+  const brainCanvas = $('#brainCanvas');
+  const brainHud = $('#brainHud');
+  if (brainCanvas) {
+    const ctx = brainCanvas.getContext('2d');
+    const container = brainCanvas.parentElement;
+
+    const points = [];
+    const connections = [];
+
+    // Generate two realistic cerebral hemispheres with subtle cortical gyri folding
+    const hemispheres = [-1, 1];
+    const rings = 18;
+    const segs = 26;
+
+    hemispheres.forEach(side => {
+      const hemiPts = [];
+      for (let i = 0; i <= rings; i++) {
+        const v = i / rings;
+        const phi = v * Math.PI; // 0..PI (top to bottom)
+        const sinPhi = Math.sin(phi);
+        const cosPhi = Math.cos(phi);
+
+        for (let j = 0; j < segs; j++) {
+          const u = j / segs;
+          const theta = u * Math.PI * 2;
+
+          // Base ellipsoid shape (wider back, tapered front, rounded top)
+          let x = Math.cos(theta) * sinPhi * 0.44;
+          let y = cosPhi * 0.62;
+          let z = Math.sin(theta) * sinPhi * 0.88;
+
+          // Flatten medial wall (longitudinal fissure between hemispheres)
+          if (side === -1 && x > 0.04) x = 0.04 + (x - 0.04) * 0.14;
+          if (side === 1 && x < -0.04) x = -0.04 + (x + 0.04) * 0.14;
+
+          // Subtle temporal lobe bulge and lower flattening
+          if (y > 0.18 && Math.abs(z) < 0.48) {
+            x *= 1.12;
+            y -= 0.05 * Math.cos(z * 3.1);
+          }
+          if (y > 0.36) y = 0.36 + (y - 0.36) * 0.42;
+
+          // Cortical gyri/sulci organic ripple
+          const ripple =
+            0.032 * Math.sin(phi * 7 + theta * 5) +
+            0.024 * Math.cos(phi * 11 - theta * 4) +
+            0.015 * Math.sin(z * 12 + y * 9);
+
+          x += side * (0.28 + Math.abs(ripple) * 0.4);
+          y += ripple * 0.55;
+          z += ripple * 0.65;
+
+          const idx = points.length;
+          points.push({ x, y, z, side, type: 'cortex' });
+          hemiPts.push({ idx, i, j });
+        }
+      }
+
+      // Connect nearby surface points to suggest cortical mesh
+      for (let i = 0; i < rings; i++) {
+        for (let j = 0; j < segs; j++) {
+          const a = hemiPts[i * segs + j].idx;
+          const b = hemiPts[i * segs + ((j + 1) % segs)].idx;
+          const c = hemiPts[(i + 1) * segs + j].idx;
+          if ((i + j) % 2 === 0) connections.push([a, b]);
+          if (i % 2 === 0 && j % 2 === 0) connections.push([a, c]);
+        }
+      }
     });
-    eyeArt.addEventListener('pointerleave', () => {
-      ['pupilLeft', 'pupilRight'].forEach(id => $('#' + id)?.removeAttribute('transform'));
+
+    // Cerebellum cluster (rear-bottom)
+    for (let i = 0; i < 60; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const t = Math.random() * Math.PI * 2;
+      const p = Math.acos(2 * Math.random() - 1);
+      const r = 0.24 + Math.random() * 0.05;
+      points.push({
+        x: side * 0.22 + r * Math.sin(p) * Math.cos(t) * 1.15,
+        y: 0.42 + r * Math.cos(p) * 0.68,
+        z: -0.52 + r * Math.sin(p) * Math.sin(t) * 0.85,
+        side,
+        type: 'cerebellum'
+      });
+    }
+
+    // Brainstem hint
+    for (let i = 0; i < 24; i++) {
+      const frac = i / 23;
+      const angle = (i * 2.399);
+      const rad = 0.11 * (1 - frac * 0.28);
+      points.push({
+        x: Math.cos(angle) * rad,
+        y: 0.36 + frac * 0.42,
+        z: -0.18 - frac * 0.16 + Math.sin(angle) * rad * 0.8,
+        side: 0,
+        type: 'stem'
+      });
+    }
+
+    // Target VIM nucleus (inside left thalamus)
+    const vimTarget = { x: -0.19, y: 0.02, z: -0.02 };
+
+    const bState = {
+      rotY: 0.6,
+      rotX: -0.22,
+      targetRotY: 0.6,
+      targetRotX: -0.22,
+      hover: false,
+      time: 0
+    };
+
+    let bw = 360, bh = 218, bdpr = 1;
+    function resizeBrain() {
+      const rect = container.getBoundingClientRect();
+      bw = Math.max(140, rect.width);
+      bh = Math.max(120, rect.height);
+      bdpr = Math.min(window.devicePixelRatio || 1, 2);
+      brainCanvas.width = Math.round(bw * bdpr);
+      brainCanvas.height = Math.round(bh * bdpr);
+      ctx.setTransform(bdpr, 0, 0, bdpr, 0, 0);
+    }
+    resizeBrain();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resizeBrain).observe(container);
+    } else {
+      window.addEventListener('resize', resizeBrain);
+    }
+
+    container.addEventListener('pointermove', event => {
+      const rect = container.getBoundingClientRect();
+      const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      bState.targetRotY = nx * 1.45;
+      bState.targetRotX = -0.18 + ny * 0.48;
+      bState.hover = true;
     });
+    container.addEventListener('pointerleave', () => {
+      bState.hover = false;
+    });
+
+    function project3D(p, cx, cy, scale, cosY, sinY, cosX, sinX) {
+      // Rotate around Y
+      const x1 = p.x * cosY + p.z * sinY;
+      const z1 = -p.x * sinY + p.z * cosY;
+      // Rotate around X
+      const y2 = p.y * cosX - z1 * sinX;
+      const z2 = p.y * sinX + z1 * cosX;
+
+      const fov = 3.2;
+      const persp = fov / (fov - z2);
+      return {
+        sx: cx + x1 * scale * persp,
+        sy: cy + y2 * scale * persp,
+        z: z2,
+        persp
+      };
+    }
+
+    function drawBrain(dt) {
+      bState.time += dt;
+
+      if (!bState.hover && !reducedMotion) {
+        bState.targetRotY += dt * 0.36;
+        bState.targetRotX = -0.2 + Math.sin(bState.time * 0.4) * 0.1;
+      }
+
+      const lerp = reducedMotion ? 1 : 0.08;
+      bState.rotY += (bState.targetRotY - bState.rotY) * lerp;
+      bState.rotX += (bState.targetRotX - bState.rotX) * lerp;
+
+      ctx.clearRect(0, 0, bw, bh);
+
+      const cx = bw * 0.5;
+      const cy = bh * 0.49;
+      const scale = Math.min(bw * 0.36, bh * 0.54);
+
+      const cosY = Math.cos(bState.rotY);
+      const sinY = Math.sin(bState.rotY);
+      const cosX = Math.cos(bState.rotX);
+      const sinX = Math.sin(bState.rotX);
+
+      // Subtle stereotactic grid ring behind brain
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + scale * 0.62, scale * 0.92, scale * 0.16, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const projected = points.map(p => ({
+        ...project3D(p, cx, cy, scale, cosY, sinY, cosX, sinX),
+        type: p.type,
+        side: p.side
+      }));
+
+      // Draw cortical wireframe edges
+      ctx.lineWidth = 0.65;
+      connections.forEach(([aIdx, bIdx]) => {
+        const a = projected[aIdx];
+        const b = projected[bIdx];
+        const avgZ = (a.z + b.z) * 0.5;
+        const alpha = Math.max(0.03, Math.min(0.24, 0.11 + avgZ * 0.12));
+        ctx.strokeStyle = `rgba(226, 219, 204, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+      });
+
+      // Draw depth-attenuated brain points
+      const sorted = projected.slice().sort((a, b) => a.z - b.z);
+      sorted.forEach(pt => {
+        const depth = Math.max(0, Math.min(1, (pt.z + 1.0) / 2.0));
+        if (pt.type === 'cerebellum') {
+          ctx.fillStyle = `rgba(130, 168, 152, ${(0.2 + depth * 0.56).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, 1.0 + depth * 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pt.type === 'stem') {
+          ctx.fillStyle = `rgba(186, 179, 165, ${(0.18 + depth * 0.46).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, 0.9 + depth * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(237, 230, 216, ${(0.14 + depth * 0.7).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, 0.75 + depth * 1.15, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Project & render glowing VIM thalamic target + ultrasound pulse
+      const tProj = project3D(vimTarget, cx, cy, scale, cosY, sinY, cosX, sinX);
+      const pulse = (bState.time * 0.85) % 1;
+      const ringR = (6 + pulse * 26) * tProj.persp;
+      const ringAlpha = (1 - pulse) * 0.72;
+
+      const glow = ctx.createRadialGradient(tProj.sx, tProj.sy, 1, tProj.sx, tProj.sy, 22 * tProj.persp);
+      glow.addColorStop(0, 'rgba(224, 98, 62, 0.95)');
+      glow.addColorStop(0.35, 'rgba(224, 98, 62, 0.35)');
+      glow.addColorStop(1, 'rgba(224, 98, 62, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(tProj.sx, tProj.sy, 22 * tProj.persp, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Expanding MRgFUS focal wave ring
+      ctx.strokeStyle = `rgba(224, 98, 62, ${ringAlpha.toFixed(3)})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(tProj.sx, tProj.sy, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Core target dot
+      ctx.fillStyle = '#fff3ec';
+      ctx.beginPath();
+      ctx.arc(tProj.sx, tProj.sy, 2.8 * tProj.persp, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tiny crosshair around target
+      ctx.strokeStyle = 'rgba(224, 98, 62, 0.84)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(tProj.sx - 8, tProj.sy); ctx.lineTo(tProj.sx - 4, tProj.sy);
+      ctx.moveTo(tProj.sx + 4, tProj.sy); ctx.lineTo(tProj.sx + 8, tProj.sy);
+      ctx.moveTo(tProj.sx, tProj.sy - 8); ctx.lineTo(tProj.sx, tProj.sy - 4);
+      ctx.moveTo(tProj.sx, tProj.sy + 4); ctx.lineTo(tProj.sx, tProj.sy + 8);
+      ctx.stroke();
+
+      if (brainHud) {
+        const deg = Math.round((((bState.rotY * 180) / Math.PI) % 360 + 360) % 360);
+        brainHud.textContent = `VIM · ${String(deg).padStart(3, '0')}°`;
+      }
+    }
+
+    let bLast = performance.now();
+    function brainLoop(now) {
+      const dt = Math.min(0.05, (now - bLast) / 1000);
+      bLast = now;
+      drawBrain(dt);
+      if (!reducedMotion) requestAnimationFrame(brainLoop);
+    }
+    requestAnimationFrame(brainLoop);
   }
 })();
