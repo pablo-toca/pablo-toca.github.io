@@ -94,6 +94,37 @@
     <h2 data-en="Projects">Proyectos</h2>
     <ul class="projects">
       <li>
+        <h3 data-en="MRgFUS thalamotomy in essential tremor">Talamotomía MRgFUS en temblor esencial</h3>
+        <p class="where" data-en="Biomechanics and Neural Control of Movement · Group project · December 2026">Biomecánica y Control Neural del Movimiento · Proyecto en grupo · Diciembre 2026</p>
+        <p data-en="Post-operative image analysis of three essential tremor patients treated with magnetic resonance-guided focused ultrasound (MRgFUS), a non-invasive technique that ablates the ventral intermediate nucleus (VIM) of the thalamus through the intact skull. We pre-processed the T1 and T2 MRI (AC-PC alignment, MNI normalisation with SPM12, co-registration), segmented the lesions by hand in ITK-SNAP and measured their volume and their overlap with the VIM (Morel and DISTAL atlases) and with the dentato-rubro-thalamic tract, to compare them with each patient's clinical improvement on the CRST scale.">Análisis de imagen posoperatorio de tres pacientes con temblor esencial tratados con ultrasonidos focalizados guiados por resonancia magnética (MRgFUS), una técnica no invasiva que ablaciona el núcleo ventral intermedio (VIM) del tálamo a través del cráneo intacto. Preprocesamos las RM T1 y T2 (alineación AC-PC, normalización a MNI con SPM12, corregistro), segmentamos las lesiones a mano en ITK-SNAP y medimos su volumen y su solape con el VIM (atlas Morel y DISTAL) y con el tracto dentato-rubro-talámico, para compararlos con la mejoría clínica de cada paciente en la escala CRST.</p>
+        <p data-en="On the treated side, tremor (CRST A+B) improved by a mean of 80% (range 60–92%), and lesions shrank from 128–496 mm³ on the day of treatment to 11–34 mm³ at follow-up. The share of the lesion inside the VIM followed the same order as the clinical improvement, but with only three patients this is a descriptive observation, not a statistical association.">En el lado tratado, el temblor (CRST A+B) mejoró de media un 80 % (rango 60–92 %), y las lesiones pasaron de 128–496 mm³ el día del tratamiento a 11–34 mm³ en el seguimiento. La proporción de lesión dentro del VIM siguió el mismo orden que la mejoría clínica, pero con solo tres pacientes es una observación descriptiva, no una asociación estadística.</p>
+        <div class="media">
+          <figure>
+            <img src="mrgfus-pipeline.png" alt="Diagrama con el flujo de procesado de imagen y el flujo clínico del proyecto" data-en-alt="Diagram of the project image-processing and clinical workflows" loading="lazy" width="938" height="428">
+            <figcaption data-en="Image-processing workflow (top) and clinical workflow (bottom) leading to the correlation analysis.">Flujo de procesado de imagen (arriba) y flujo clínico (abajo) hasta el análisis de correlación.</figcaption>
+          </figure>
+        </div>
+        <div class="media">
+          <figure>
+            <img src="mrgfus-mejora-6-meses.png" alt="Gráfico de barras con la mejora clínica relativa a los 6 meses de cada paciente" data-en-alt="Bar chart of each patient's relative clinical improvement at 6 months" loading="lazy" width="944" height="590">
+            <figcaption data-en="Relative clinical improvement at 6 months, per patient.">Mejora clínica relativa a los 6 meses por paciente.</figcaption>
+          </figure>
+          <figure>
+            <img src="mrgfus-evolucion-crst.png" alt="Gráfico de líneas con la evolución de CRST A+B del lado tratado" data-en-alt="Line chart of CRST A+B evolution on the treated side" loading="lazy" width="945" height="590">
+            <figcaption data-en="Evolution of CRST A+B on the treated side after treatment.">Evolución de CRST A+B en el lado tratado tras el tratamiento.</figcaption>
+          </figure>
+        </div>
+        <div class="media">
+          <figure>
+            <img src="mrgfus-solape-vim.jpg" alt="Cortes coronal, sagital y axial de RM con la lesión, el VIM del atlas y su solape" data-en-alt="Coronal, sagittal and axial MRI slices showing the lesion, the atlas VIM and their overlap" loading="lazy" width="1444" height="926">
+            <figcaption data-en="Overlap between the lesion (red) and the atlas VIM (green); the intersection is in yellow.">Solape entre la lesión (rojo) y el VIM del atlas (verde); en amarillo, la intersección.</figcaption>
+          </figure>
+        </div>
+        <ul class="tags" aria-label="Tecnologías" data-en-aria="Technologies">
+          <li>MATLAB</li><li>SPM12</li><li>ITK-SNAP</li><li>MRIcron</li>
+        </ul>
+      </li>
+      <li>
         <h3>Eye Tracker</h3>
         <p class="where" data-en="Personal project · Open source (MIT)">Proyecto personal · Código abierto (MIT)</p>
         <p data-en="Hands-free computer control with just a webcam, built for people who cannot comfortably use a mouse or keyboard. The cursor follows your gaze, a double blink is a left click, a long blink is a right click, and tilting your head changes the volume. A magnet snaps the cursor to buttons and links, and a posture detector helps keep the tracking accurate.">Control del ordenador sin manos con solo una webcam, pensado para personas que no pueden usar cómodamente un ratón o un teclado. El cursor sigue la mirada, un doble parpadeo es un clic izquierdo, un parpadeo largo es un clic derecho y la inclinación de la cabeza cambia el volumen. Un imán acerca el cursor a botones y enlaces, y un detector de postura ayuda a mantener la precisión.</p>
@@ -119,24 +150,24 @@
         <p data-en="The soldered version on perfboard did not end up working. It was our first time soldering, and diagnosing real problems like unwanted solder bridges and component tolerances taught me more than the theory alone.">La versión soldada en placa perforada no llegó a funcionar. Era nuestra primera vez soldando, y diagnosticar problemas reales como puentes de soldadura no deseados y tolerancias de componentes me enseñó más que la teoría por sí sola.</p>
         <div class="media">
           <figure>
-            <img src="media/pedal-osciloscopio.jpg" alt="Osciloscopio con la señal de entrada y la salida distorsionada" aria-label="Osciloscopio con la señal de entrada y la salida distorsionada" data-en-aria="Oscilloscope showing the input signal and the distorted output" loading="lazy" width="1400" height="787">
+            <img src="pedal-osciloscopio.jpg" alt="Osciloscopio con la señal de entrada y la salida distorsionada" data-en-alt="Oscilloscope showing the input signal and the distorted output" loading="lazy" width="1400" height="787">
             <figcaption data-en="Input (yellow) and distorted output (green) on the oscilloscope.">Entrada (amarillo) y salida distorsionada (verde) en el osciloscopio.</figcaption>
           </figure>
           <figure>
-            <img src="pedal-placa.jpg" alt="Circuito soldado sobre placa perforada" aria-label="Circuito soldado sobre placa perforada" data-en-aria="Circuit soldered on perfboard" loading="lazy" width="1400" height="597">
+            <img src="pedal-placa.jpg" alt="Circuito soldado sobre placa perforada" data-en-alt="Circuit soldered on perfboard" loading="lazy" width="1400" height="597">
             <figcaption data-en="Circuit assembled on perfboard.">Circuito montado en placa perforada.</figcaption>
           </figure>
         </div>
         <div class="media">
           <figure>
-            <video controls playsinline preload="none" poster="media/pedal-video-4914-poster.jpg" aria-label="Vídeo del circuito en protoboard" data-en-aria="Video of the circuit on the breadboard">
-              <source src="media/pedal-video-4914.mp4" type="video/mp4">
+            <video controls playsinline preload="none" poster="pedal-video-4914-poster.jpg" aria-label="Vídeo del circuito en protoboard" data-en-aria="Video of the circuit on the breadboard">
+              <source src="pedal-video-4914.mp4" type="video/mp4">
             </video>
             <figcaption data-en="Circuit on the breadboard, measured with the oscilloscope.">Circuito en protoboard, medido con el osciloscopio.</figcaption>
           </figure>
           <figure>
-            <video controls playsinline preload="none" poster="media/pedal-video-4915-poster.jpg" aria-label="Segundo vídeo del circuito en protoboard" data-en-aria="Second video of the circuit on the breadboard">
-              <source src="media/pedal-video-4915.mp4" type="video/mp4">
+            <video controls playsinline preload="none" poster="pedal-video-4915-poster.jpg" aria-label="Segundo vídeo del circuito en protoboard" data-en-aria="Second video of the circuit on the breadboard">
+              <source src="pedal-video-4915.mp4" type="video/mp4">
             </video>
             <figcaption data-en="Another test of the circuit.">Otra prueba del circuito.</figcaption>
           </figure>
@@ -144,7 +175,7 @@
         <ul class="tags" aria-label="Tecnologías" data-en-aria="Technologies">
           <li>PSpice</li><li>LM358</li><li>JFET</li><li data-en="Soldering">Soldadura</li>
         </ul>
-        <a href="media/memoria-pedal-distorsion.pdf" target="_blank" rel="noopener" data-en="Read the report (PDF)">Leer la memoria (PDF)</a>
+        <a href="memoria-pedal-distorsion.pdf" target="_blank" rel="noopener" data-en="Read the report (PDF)">Leer la memoria (PDF)</a>
       </li>
     </ul>
   </section>
