@@ -10,6 +10,27 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="foto.jpg">
   <title>Pablo Toca — Biomedical Engineering</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pablo Toca Gutiérrez",
+    "jobTitle": "Biomedical Engineering Student",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universidad de Deusto"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bilbao",
+      "addressCountry": "ES"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/pablo-toca-guti%C3%A9rrez-6119903b3/",
+      "https://github.com/pablo-toca"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -266,8 +287,13 @@
   </div>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button id="lightboxClose" type="button" aria-label="Cerrar imagen">×</button>
-    <img id="lightboxImage" alt="Expanded project image">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Cerrar imagen">×</button>
+    <button id="lightboxPrev" class="lightbox-nav lightbox-prev" type="button" aria-label="Imagen anterior">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImage" alt="Expanded project image">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button id="lightboxNext" class="lightbox-nav lightbox-next" type="button" aria-label="Siguiente imagen">›</button>
   </div>
   <script src="script.js"></script>
 </body></html>
