@@ -99,6 +99,7 @@
   const btn = document.getElementById('lang');
   const items = document.querySelectorAll('[data-en]');
   const aria = document.querySelectorAll('[data-en-aria]');
+  const alts = document.querySelectorAll('[data-en-alt]');
   const meta = document.querySelector('meta[name="description"]');
   const text = {
     es: { title: document.title, desc: meta.content },
@@ -110,10 +111,12 @@
 
   items.forEach(el => { el.dataset.es = el.innerHTML; });
   aria.forEach(el => { el.dataset.esAria = el.getAttribute('aria-label'); });
+  alts.forEach(el => { el.dataset.esAlt = el.getAttribute('alt'); });
 
   function setLang(lang) {
     items.forEach(el => { el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.es; });
     aria.forEach(el => el.setAttribute('aria-label', lang === 'en' ? el.dataset.enAria : el.dataset.esAria));
+    alts.forEach(el => el.setAttribute('alt', lang === 'en' ? el.dataset.enAlt : el.dataset.esAlt));
     document.documentElement.lang = lang;
     document.title = text[lang].title;
     meta.content = text[lang].desc;
