@@ -6,85 +6,196 @@
   <meta name="theme-color" content="#0b0e13">
   <title>Pablo Toca — Biomedical Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Pablo Toca home"><span class="brand-mark">PT<span></span></span><span class="brand-name">PABLO TOCA<small>BIOMEDICAL ENGINEERING</small></span></a>
+    <a class="brand" href="#home" aria-label="Pablo Toca home"><span class="brand-mark">PT<span></span></span><span class="brand-name">PABLO TOCA<small data-es="INGENIERÍA BIOMÉDICA" data-en="BIOMEDICAL ENGINEERING">INGENIERÍA BIOMÉDICA</small></span></a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#about" data-es="Sobre mí" data-en="About">Sobre mí</a>
       <a href="#experience" data-es="Experiencia" data-en="Experience">Experiencia</a>
       <a href="#projects" data-es="Proyectos" data-en="Projects">Proyectos</a>
       <a href="#contact" data-es="Contacto" data-en="Contact">Contacto</a>
     </nav>
-    <button class="lang-switch" id="language" type="button">EN <span>↗</span></button>
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+    <button class="lang-switch" id="language" type="button" aria-label="Cambiar idioma a inglés">EN <span>↗</span></button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
   </header>
 
   <main id="home">
     <section class="hero page-width">
       <div class="hero-copy">
         <div class="eyebrow"><span class="status-dot"></span><span data-es="ESTUDIANTE DE INGENIERÍA BIOMÉDICA · DEUSTO" data-en="BIOMEDICAL ENGINEERING STUDENT · DEUSTO">ESTUDIANTE DE INGENIERÍA BIOMÉDICA · DEUSTO</span></div>
-        <h1>Engineering<br><em>meets biology.</em></h1>
+        <h1 data-es="Ingeniería<br><em>y biología.</em>" data-en="Engineering<br><em>meets biology.</em>">Ingeniería<br><em>y biología.</em></h1>
         <p class="hero-lead" data-es="Soy Pablo, estudiante de Ingeniería Biomédica en la Universidad de Deusto. Me interesa entender cómo funciona el cuerpo humano y desarrollar tecnología que conecte ingeniería, datos y salud." data-en="I'm Pablo, a Biomedical Engineering student at the University of Deusto. I'm interested in understanding how the human body works and developing technology at the intersection of engineering, data and health.">Soy Pablo, estudiante de Ingeniería Biomédica en la Universidad de Deusto. Me interesa entender cómo funciona el cuerpo humano y desarrollar tecnología que conecte ingeniería, datos y salud.</p>
         <div class="hero-cta"><a class="button button-primary" href="#about"><span data-es="Sobre mí" data-en="About me">Sobre mí</span><b>↗</b></a><a class="under-link" href="#projects"><span data-es="Ver proyectos" data-en="Explore projects">Ver proyectos</span><span>↓</span></a></div>
         <div class="hero-meta"><span><i>01</i> Bilbao, Spain</span><span><i>02</i> University of Deusto</span><span><i>03</i> 2026</span></div>
       </div>
       <aside class="hero-aside">
-        <div class="portrait-frame"><img src="foto.jpg" alt="Pablo Toca" onerror="this.closest('.portrait-frame').classList.add('no-photo');this.remove()"><div class="portrait-placeholder">PT</div><span class="portrait-index">FIG. 01 / PROFILE</span></div>
+        <div class="portrait-frame"><img src="foto.jpg" alt="Pablo Toca" onerror="this.closest('.portrait-frame').classList.add('no-photo');this.remove()"><div class="portrait-placeholder">PT</div><span class="portrait-index" data-es="FIG. 01 / PERFIL" data-en="FIG. 01 / PROFILE">FIG. 01 / PERFIL</span></div>
         <div class="aside-note"><span class="note-line"></span><p data-es="Curiosidad por la tecnología. Interés por las personas. Ganas de construir." data-en="Curiosity for technology. Interest in people. A drive to build.">Curiosidad por la tecnología. Interés por las personas. Ganas de construir.</p></div>
       </aside>
-      <div class="hero-bottomline"><span>SCROLL TO EXPLORE <b>↓</b></span><span>BIOMEDICAL / COMPUTING / DESIGN</span></div>
+      <div class="hero-bottomline"><span data-es="DESLIZA PARA EXPLORAR &lt;b&gt;↓&lt;/b&gt;" data-en="SCROLL TO EXPLORE &lt;b&gt;↓&lt;/b&gt;">DESLIZA PARA EXPLORAR <b>↓</b></span><span data-es="BIOMEDICINA / COMPUTACIÓN / DISEÑO" data-en="BIOMEDICAL / COMPUTING / DESIGN">BIOMEDICINA / COMPUTACIÓN / DISEÑO</span></div>
     </section>
 
-    <section class="about-section page-width" id="about"><div class="about-index">01 / ABOUT</div><div class="about-content"><div class="about-heading"><span class="section-kicker">A LITTLE MORE ABOUT ME</span><h2 data-es="Me gusta moverme entre disciplinas y aprender <em>construyendo.</em>" data-en="I like moving between disciplines and learning by <em>building.</em>">Me gusta moverme entre disciplinas y aprender <em>construyendo.</em></h2></div><div class="about-copy"><p data-es="Estudio Ingeniería Biomédica y colaboro en el laboratorio de biotecnología de Deusto. Me interesan los proyectos que mezclan distintas áreas: procesar imágenes médicas, trabajar con señales biológicas, programar herramientas o diseñar circuitos." data-en="I study Biomedical Engineering and work with the Deusto biotechnology lab. I'm interested in projects that bring different fields together: processing medical images, working with biological signals, programming tools or designing circuits.">Estudio Ingeniería Biomédica y colaboro en el laboratorio de biotecnología de Deusto. Me interesan los proyectos que mezclan distintas áreas: procesar imágenes médicas, trabajar con señales biológicas, programar herramientas o diseñar circuitos.</p><p data-es="Fuera de la universidad, disfruto tocando la guitarra, entrenando jiu-jitsu brasileño y dedicando tiempo a proyectos personales." data-en="Outside university, I enjoy playing guitar, training Brazilian jiu-jitsu and spending time on personal projects.">Fuera de la universidad, disfruto tocando la guitarra, entrenando jiu-jitsu brasileño y dedicando tiempo a proyectos personales.</p><div class="skills"><span>PYTHON</span><span>MATLAB</span><span>MEDIAPIPE</span><span>SPM12</span><span>ITK-SNAP</span><span>WORDPRESS</span><span>PSPICE</span><span>OPENCV</span></div></div></div></section>
-
+    <section class="about-section page-width" id="about">
+      <div class="about-index" data-es="01 / SOBRE MÍ" data-en="01 / ABOUT">01 / SOBRE MÍ</div>
+      <div class="about-content">
+        <div class="about-heading">
+          <span class="section-kicker" data-es="UN POCO MÁS SOBRE MÍ" data-en="A LITTLE MORE ABOUT ME">UN POCO MÁS SOBRE MÍ</span>
+          <h2 data-es="Me gusta moverme entre disciplinas y aprender <em>construyendo.</em>" data-en="I like moving between disciplines and learning by <em>building.</em>">Me gusta moverme entre disciplinas y aprender <em>construyendo.</em></h2>
+        </div>
+        <div class="about-copy">
+          <p data-es="Estudio Ingeniería Biomédica y colaboro en el laboratorio de biotecnología de Deusto. Me interesan los proyectos que mezclan distintas áreas: procesar imágenes médicas, trabajar con señales biológicas, programar herramientas o diseñar circuitos." data-en="I study Biomedical Engineering and work with the Deusto biotechnology lab. I'm interested in projects that bring different fields together: processing medical images, working with biological signals, programming tools or designing circuits.">Estudio Ingeniería Biomédica y colaboro en el laboratorio de biotecnología de Deusto. Me interesan los proyectos que mezclan distintas áreas: procesar imágenes médicas, trabajar con señales biológicas, programar herramientas o diseñar circuitos.</p>
+          <p data-es="Fuera de la universidad, disfruto tocando la guitarra, entrenando jiu-jitsu brasileño y dedicando tiempo a proyectos personales." data-en="Outside university, I enjoy playing guitar, training Brazilian jiu-jitsu and spending time on personal projects.">Fuera de la universidad, disfruto tocando la guitarra, entrenando jiu-jitsu brasileño y dedicando tiempo a proyectos personales.</p>
+          <div class="skills"><span>PYTHON</span><span>MATLAB</span><span>MEDIAPIPE</span><span>SPM12</span><span>ITK-SNAP</span><span>WORDPRESS</span><span>PSPICE</span><span>OPENCV</span></div>
+        </div>
+      </div>
+    </section>
 
     <section class="experience-section page-width" id="experience">
-      <div class="section-top"><div><div class="section-kicker">02 / EXPERIENCE & EDUCATION</div><h2 data-es="Aprender. <em>Hacer.</em>" data-en="Learning. <em>Building.</em>">Aprender. <em>Hacer.</em></h2></div><p data-es="Mi recorrido hasta ahora, entre formación universitaria, laboratorio y experiencias de trabajo." data-en="My path so far, across university, laboratory work and professional experience.">Mi recorrido hasta ahora, entre formación universitaria, laboratorio y experiencias de trabajo.</p></div>
-      <div class="timeline-layout"><div class="timeline-label">EXPERIENCE</div><div class="timeline-items">
-        <article class="timeline-item"><div class="timeline-date">SEP 2025 — PRESENT</div><div><h3 data-es="Becario de laboratorio" data-en="Laboratory Intern">Becario de laboratorio</h3><p class="timeline-place">Deusto BioTech Lab <span>· Universidad de Deusto</span></p><p class="timeline-desc" data-es="Colaboración en el laboratorio de biotecnología de la universidad." data-en="Working with the university's biotechnology laboratory.">Colaboración en el laboratorio de biotecnología de la universidad.</p></div><span class="timeline-status">CURRENT</span></article>
-        <article class="timeline-item"><div class="timeline-date">JUL 2026</div><div><h3 data-es="Atención VIP en eventos" data-en="VIP Guest Services">Atención VIP en eventos</h3><p class="timeline-place">Mouro Producciones <span>· Santander</span></p><p class="timeline-desc" data-es="Atención al público, servicio y coordinación en eventos de gran afluencia." data-en="Guest service, food service and coordination at high-attendance events.">Atención al público, servicio y coordinación en eventos de gran afluencia.</p></div></article>
-      </div></div>
-      <div class="timeline-layout education-layout"><div class="timeline-label">EDUCATION</div><div class="education-grid"><article><span>2024 — PRESENT</span><h3>Biomedical Engineering</h3><p>Universidad de Deusto</p></article><article><span>UNTIL 2024</span><h3 data-es="Bachillerato científico" data-en="Science Baccalaureate">Bachillerato científico</h3><p>CE Castroverde</p></article><article><span>2017 — 2018</span><h3>Form 1</h3><p>Brockhurst & Marlston House · England</p></article></div></div>
+      <div class="section-top">
+        <div>
+          <div class="section-kicker" data-es="02 / EXPERIENCIA Y FORMACIÓN" data-en="02 / EXPERIENCE &amp; EDUCATION">02 / EXPERIENCIA Y FORMACIÓN</div>
+          <h2 data-es="Aprender. <em>Hacer.</em>" data-en="Learning. <em>Building.</em>">Aprender. <em>Hacer.</em></h2>
+        </div>
+        <p data-es="Mi recorrido hasta ahora, entre formación universitaria, laboratorio y experiencias de trabajo." data-en="My path so far, across university, laboratory work and professional experience.">Mi recorrido hasta ahora, entre formación universitaria, laboratorio y experiencias de trabajo.</p>
+      </div>
+      <div class="timeline-layout">
+        <div class="timeline-label" data-es="EXPERIENCIA" data-en="EXPERIENCE">EXPERIENCIA</div>
+        <div class="timeline-items">
+          <article class="timeline-item">
+            <div class="timeline-date" data-es="SEP 2025 — PRESENTE" data-en="SEP 2025 — PRESENT">SEP 2025 — PRESENTE</div>
+            <div>
+              <h3 data-es="Becario de laboratorio" data-en="Laboratory Intern">Becario de laboratorio</h3>
+              <p class="timeline-place">Deusto BioTech Lab <span>· Universidad de Deusto</span></p>
+              <p class="timeline-desc" data-es="Colaboración en el laboratorio de biotecnología de la universidad." data-en="Working with the university's biotechnology laboratory.">Colaboración en el laboratorio de biotecnología de la universidad.</p>
+            </div>
+            <span class="timeline-status" data-es="ACTUAL" data-en="CURRENT">ACTUAL</span>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">JUL 2026</div>
+            <div>
+              <h3 data-es="Atención VIP en eventos" data-en="VIP Guest Services">Atención VIP en eventos</h3>
+              <p class="timeline-place">Mouro Producciones <span>· Santander</span></p>
+              <p class="timeline-desc" data-es="Atención al público, servicio y coordinación en eventos de gran afluencia." data-en="Guest service, food service and coordination at high-attendance events.">Atención al público, servicio y coordinación en eventos de gran afluencia.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="timeline-layout education-layout">
+        <div class="timeline-label" data-es="FORMACIÓN" data-en="EDUCATION">FORMACIÓN</div>
+        <div class="education-grid">
+          <article><span data-es="2024 — PRESENTE" data-en="2024 — PRESENT">2024 — PRESENTE</span><h3 data-es="Ingeniería Biomédica" data-en="Biomedical Engineering">Ingeniería Biomédica</h3><p>Universidad de Deusto</p></article>
+          <article><span data-es="HASTA 2024" data-en="UNTIL 2024">HASTA 2024</span><h3 data-es="Bachillerato científico" data-en="Science Baccalaureate">Bachillerato científico</h3><p>CE Castroverde</p></article>
+          <article><span>2017 — 2018</span><h3>Form 1</h3><p>Brockhurst &amp; Marlston House · England</p></article>
+        </div>
+      </div>
     </section>
-
 
     <section class="projects-section page-width" id="projects">
-      <div class="section-top"><div><div class="section-kicker">03 / SELECTED WORK</div><h2 data-es="Proyectos <em>destacados.</em>" data-en="Selected <em>projects.</em>">Proyectos <em>destacados.</em></h2></div><p data-es="Una selección de proyectos académicos y personales. De la imagen médica a la visión por computador y la electrónica." data-en="A selection of academic and personal projects, from medical imaging to computer vision and electronics.">Una selección de proyectos académicos y personales. De la imagen médica a la visión por computador y la electrónica.</p></div>
+      <div class="section-top">
+        <div>
+          <div class="section-kicker" data-es="03 / TRABAJO SELECCIONADO" data-en="03 / SELECTED WORK">03 / TRABAJO SELECCIONADO</div>
+          <h2 data-es="Proyectos <em>destacados.</em>" data-en="Selected <em>projects.</em>">Proyectos <em>destacados.</em></h2>
+        </div>
+        <p data-es="Una selección de proyectos académicos y personales. De la imagen médica a la visión por computador y la electrónica." data-en="A selection of academic and personal projects, from medical imaging to computer vision and electronics.">Una selección de proyectos académicos y personales. De la imagen médica a la visión por computador y la electrónica.</p>
+      </div>
       <div class="project-list">
-        <button class="project-row project-featured" data-open="mrgfus">
+        <button class="project-row project-featured" type="button" data-open="mrgfus">
           <div class="project-number">01 <span> / 04</span></div>
-          <div class="project-main"><div class="project-type">MEDICAL IMAGING <b>·</b> NEUROENGINEERING</div><h3>MRgFUS <em>Thalamotomy</em></h3><p data-es="Análisis de lesiones cerebrales y su relación con la mejora clínica en pacientes con temblor esencial." data-en="Brain lesion analysis and its relationship with clinical improvement in essential tremor patients.">Análisis de lesiones cerebrales y su relación con la mejora clínica en pacientes con temblor esencial.</p><div class="tag-list"><span>MATLAB</span><span>SPM12</span><span>ITK-SNAP</span></div></div>
-          <div class="project-art art-mri"><div class="mri-cross">＋</div><div class="mri-rings"></div><div class="mri-label">MNI SPACE / VIM</div><div class="art-corner">OPEN CASE ↗</div></div><span class="row-arrow">↗</span>
+          <div class="project-main">
+            <div class="project-type" data-es="IMAGEN MÉDICA &lt;b&gt;·&lt;/b&gt; NEUROINGENIERÍA" data-en="MEDICAL IMAGING &lt;b&gt;·&lt;/b&gt; NEUROENGINEERING">IMAGEN MÉDICA <b>·</b> NEUROINGENIERÍA</div>
+            <h3>MRgFUS <em>Thalamotomy</em></h3>
+            <p data-es="Análisis de lesiones cerebrales y su relación con la mejora clínica en pacientes con temblor esencial." data-en="Brain lesion analysis and its relationship with clinical improvement in essential tremor patients.">Análisis de lesiones cerebrales y su relación con la mejora clínica en pacientes con temblor esencial.</p>
+            <div class="tag-list"><span>MATLAB</span><span>SPM12</span><span>ITK-SNAP</span></div>
+          </div>
+          <div class="project-art art-mri"><div class="mri-cross">＋</div><div class="mri-rings"></div><div class="mri-label">MNI SPACE / VIM</div><div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div></div>
+          <span class="row-arrow">↗</span>
         </button>
-        <button class="project-row" data-open="eye">
+        <button class="project-row" type="button" data-open="eye">
           <div class="project-number">02 <span> / 04</span></div>
-          <div class="project-main"><div class="project-type">COMPUTER VISION <b>·</b> ACCESSIBILITY</div><h3>Eye <em>Tracker</em></h3><p data-es="Control del ordenador mediante mirada, gestos y una webcam convencional." data-en="Hands-free computer control using gaze, gestures and a standard webcam.">Control del ordenador mediante mirada, gestos y una webcam convencional.</p><div class="tag-list"><span>PYTHON</span><span>MEDIAPIPE</span><span>OPENCV</span></div></div>
-          <div class="project-art art-eye"><div class="eye-demo"><svg viewBox="0 0 360 230" role="img" aria-label="Interactive facial landmark map"><g class="mesh-lines" id="cardMeshLines"></g><g class="mesh-dots" id="cardMeshDots"></g><g class="eye-pupils"><ellipse cx="135" cy="105" rx="24" ry="13"/><ellipse cx="225" cy="105" rx="24" ry="13"/><circle id="pupilLeft" cx="135" cy="105" r="6"/><circle id="pupilRight" cx="225" cy="105" r="6"/></g></svg></div><span class="art-caption">MOVE YOUR CURSOR</span></div><span class="row-arrow">↗</span>
+          <div class="project-main">
+            <div class="project-type" data-es="VISIÓN POR COMPUTADOR &lt;b&gt;·&lt;/b&gt; ACCESIBILIDAD" data-en="COMPUTER VISION &lt;b&gt;·&lt;/b&gt; ACCESSIBILITY">VISIÓN POR COMPUTADOR <b>·</b> ACCESIBILIDAD</div>
+            <h3>Eye <em>Tracker</em></h3>
+            <p data-es="Control del ordenador mediante mirada, gestos y una webcam convencional." data-en="Hands-free computer control using gaze, gestures and a standard webcam.">Control del ordenador mediante mirada, gestos y una webcam convencional.</p>
+            <div class="tag-list"><span>PYTHON</span><span>MEDIAPIPE</span><span>OPENCV</span></div>
+          </div>
+          <div class="project-art art-eye"><div class="eye-demo"><svg viewBox="0 0 360 230" role="img" aria-label="Interactive facial landmark map"><g class="mesh-lines" id="cardMeshLines"></g><g class="mesh-dots" id="cardMeshDots"></g><g class="eye-pupils"><ellipse cx="135" cy="105" rx="24" ry="13"/><ellipse cx="225" cy="105" rx="24" ry="13"/><circle id="pupilLeft" cx="135" cy="105" r="6"/><circle id="pupilRight" cx="225" cy="105" r="6"/></g></svg></div><span class="art-caption" data-es="MUEVE EL CURSOR" data-en="MOVE YOUR CURSOR">MUEVE EL CURSOR</span></div>
+          <span class="row-arrow">↗</span>
         </button>
-        <button class="project-row" data-open="biotech">
+        <button class="project-row" type="button" data-open="biotech">
           <div class="project-number">03 <span> / 04</span></div>
-          <div class="project-main"><div class="project-type">WEB DEVELOPMENT <b>·</b> BIOTECHNOLOGY</div><h3>Deusto <em>BioTech Lab</em></h3><p data-es="Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto." data-en="Design and development of the University of Deusto biotechnology lab website.">Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto.</p><div class="tag-list"><span>WORDPRESS</span><span>WEB DESIGN</span></div></div>
-          <div class="project-art art-lab"><div class="lab-grid"></div><div class="lab-orbit orbit-a"></div><div class="lab-orbit orbit-b"></div><div class="lab-core">BIO<br><small>TECH</small></div><span class="art-caption">RESEARCH / LAB</span></div><span class="row-arrow">↗</span>
+          <div class="project-main">
+            <div class="project-type" data-es="DESARROLLO WEB &lt;b&gt;·&lt;/b&gt; BIOTECNOLOGÍA" data-en="WEB DEVELOPMENT &lt;b&gt;·&lt;/b&gt; BIOTECHNOLOGY">DESARROLLO WEB <b>·</b> BIOTECNOLOGÍA</div>
+            <h3>Deusto <em>BioTech Lab</em></h3>
+            <p data-es="Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto." data-en="Design and development of the University of Deusto biotechnology lab website.">Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto.</p>
+            <div class="tag-list"><span>WORDPRESS</span><span data-es="DISEÑO WEB" data-en="WEB DESIGN">DISEÑO WEB</span></div>
+          </div>
+          <div class="project-art art-lab"><div class="lab-grid"></div><div class="lab-orbit orbit-a"></div><div class="lab-orbit orbit-b"></div><div class="lab-core">BIO<br><small>TECH</small></div><span class="art-caption" data-es="INVESTIGACIÓN / LAB" data-en="RESEARCH / LAB">INVESTIGACIÓN / LAB</span></div>
+          <span class="row-arrow">↗</span>
         </button>
-        <button class="project-row" data-open="pedal">
+        <button class="project-row" type="button" data-open="pedal">
           <div class="project-number">04 <span> / 04</span></div>
-          <div class="project-main"><div class="project-type">ANALOG ELECTRONICS <b>·</b> PROTOTYPING</div><h3>Guitar <em>Distortion Pedal</em></h3><p data-es="Diseño, simulación y montaje de un circuito analógico de distorsión para guitarra." data-en="Design, simulation and prototyping of an analog guitar distortion circuit.">Diseño, simulación y montaje de un circuito analógico de distorsión para guitarra.</p><div class="tag-list"><span>PSPICE</span><span>LM358</span><span>JFET</span></div></div>
-          <div class="project-art art-signal"><svg viewBox="0 0 420 180" preserveAspectRatio="none"><path class="signal-a" d="M0 90 H35 Q45 90 50 42 T65 42 T80 90 H120 Q130 90 135 28 T150 28 T165 90 H205 Q215 90 220 50 T235 50 T250 90 H290 Q300 90 305 20 T320 20 T335 90 H420"/><path class="signal-b" d="M0 90 H35 V32 H80 V90 H120 V32 H165 V90 H205 V32 H250 V90 H290 V32 H335 V90 H420"/></svg><span class="art-caption">INPUT → OUTPUT</span></div><span class="row-arrow">↗</span>
+          <div class="project-main">
+            <div class="project-type" data-es="ELECTRÓNICA ANALÓGICA &lt;b&gt;·&lt;/b&gt; PROTOTIPADO" data-en="ANALOG ELECTRONICS &lt;b&gt;·&lt;/b&gt; PROTOTYPING">ELECTRÓNICA ANALÓGICA <b>·</b> PROTOTIPADO</div>
+            <h3>Guitar <em>Distortion Pedal</em></h3>
+            <p data-es="Diseño, simulación y montaje de un circuito analógico de distorsión para guitarra." data-en="Design, simulation and prototyping of an analog guitar distortion circuit.">Diseño, simulación y montaje de un circuito analógico de distorsión para guitarra.</p>
+            <div class="tag-list"><span>PSPICE</span><span>LM358</span><span>JFET</span></div>
+          </div>
+          <div class="project-art art-signal"><svg viewBox="0 0 420 180" preserveAspectRatio="none"><path class="signal-a" d="M0 90 H35 Q45 90 50 42 T65 42 T80 90 H120 Q130 90 135 28 T150 28 T165 90 H205 Q215 90 220 50 T235 50 T250 90 H290 Q300 90 305 20 T320 20 T335 90 H420"/><path class="signal-b" d="M0 90 H35 V32 H80 V90 H120 V32 H165 V90 H205 V32 H250 V90 H290 V32 H335 V90 H420"/></svg><span class="art-caption" data-es="ENTRADA → SALIDA" data-en="INPUT → OUTPUT">ENTRADA → SALIDA</span></div>
+          <span class="row-arrow">↗</span>
         </button>
       </div>
-      <div class="projects-foot"><span>FOUR PROJECTS / MULTIDISCIPLINARY APPROACH</span><span>SELECT A PROJECT TO EXPLORE <b>↗</b></span></div>
+      <div class="projects-foot"><span data-es="CUATRO PROYECTOS / ENFOQUE MULTIDISCIPLINAR" data-en="FOUR PROJECTS / MULTIDISCIPLINARY APPROACH">CUATRO PROYECTOS / ENFOQUE MULTIDISCIPLINAR</span><span data-es="SELECCIONA UN PROYECTO PARA EXPLORAR &lt;b&gt;↗&lt;/b&gt;" data-en="SELECT A PROJECT TO EXPLORE &lt;b&gt;↗&lt;/b&gt;">SELECCIONA UN PROYECTO PARA EXPLORAR <b>↗</b></span></div>
     </section>
 
-    <section class="contact-section page-width" id="contact"><div class="contact-top"><span class="section-kicker">04 / CONTACT</span><span class="contact-coordinate">43°15' N — 2°56' W</span></div><h2 data-es="¿Hablamos de <em>tecnología?</em>" data-en="Let's talk <em>technology.</em>">¿Hablamos de <em>tecnología?</em></h2><div class="contact-bottom"><p data-es="Estoy abierto a prácticas, colaboraciones y proyectos relacionados con ingeniería biomédica y tecnología." data-en="I'm open to internships, collaborations and projects related to biomedical engineering and technology.">Estoy abierto a prácticas, colaboraciones y proyectos relacionados con ingeniería biomédica y tecnología.</p><a class="email-link" href="mailto:pablotocagutierrez@gmail.com">pablotocagutierrez@gmail.com <span>↗</span></a></div><div class="social-row"><a href="https://www.linkedin.com/in/pablo-toca-guti%C3%A9rrez-6119903b3/" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="https://github.com/pablo-toca" target="_blank" rel="noopener">GITHUB ↗</a><span>BILBAO, SPAIN</span></div></section>
+    <section class="contact-section page-width" id="contact">
+      <div class="contact-top"><span class="section-kicker" data-es="04 / CONTACTO" data-en="04 / CONTACT">04 / CONTACTO</span><span class="contact-coordinate">43°15' N — 2°56' W</span></div>
+      <h2 data-es="¿Hablamos de <em>tecnología?</em>" data-en="Let's talk <em>technology.</em>">¿Hablamos de <em>tecnología?</em></h2>
+      <div class="contact-bottom">
+        <p data-es="Estoy abierto a prácticas, colaboraciones y proyectos relacionados con ingeniería biomédica y tecnología." data-en="I'm open to internships, collaborations and projects related to biomedical engineering and technology.">Estoy abierto a prácticas, colaboraciones y proyectos relacionados con ingeniería biomédica y tecnología.</p>
+        <a class="email-link" href="mailto:pablotocagutierrez@gmail.com">pablotocagutierrez@gmail.com <span>↗</span></a>
+      </div>
+      <div class="social-row"><a href="https://www.linkedin.com/in/pablo-toca-guti%C3%A9rrez-6119903b3/" target="_blank" rel="noopener">LINKEDIN ↗</a><a href="https://github.com/pablo-toca" target="_blank" rel="noopener">GITHUB ↗</a><span>BILBAO, SPAIN</span></div>
+    </section>
   </main>
 
-  <footer class="site-footer page-width"><a class="brand" href="#home"><span class="brand-mark">PT<span></span></span><span class="brand-name">PABLO TOCA<small>BUILT WITH CURIOSITY</small></span></a><span>© 2026 PABLO TOCA</span><a href="#home">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer page-width">
+    <a class="brand" href="#home"><span class="brand-mark">PT<span></span></span><span class="brand-name">PABLO TOCA<small data-es="HECHO CON CURIOSIDAD" data-en="BUILT WITH CURIOSITY">HECHO CON CURIOSIDAD</small></span></a>
+    <span>© 2026 PABLO TOCA</span>
+    <a href="#home" data-es="VOLVER ARRIBA ↑" data-en="BACK TO TOP ↑">VOLVER ARRIBA ↑</a>
+  </footer>
 
-  <div class="project-overlay" id="projectOverlay" aria-hidden="true"><div class="overlay-backdrop" data-close></div><article class="project-panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><div class="panel-top"><span class="panel-kicker">PROJECT ARCHIVE <b id="panelNumber">01</b></span><button class="close-panel" id="closePanel">CLOSE <span>×</span></button></div><div class="panel-scroll"><div class="panel-heading"><div><div class="section-kicker" id="panelCategory">PROJECT CATEGORY</div><h2 id="panelTitle">Project title</h2></div><span class="panel-count" id="panelCount">01 / 04</span></div><p class="panel-description" id="panelDescription"></p><div class="panel-content" id="panelContent"></div><div class="panel-footer"><span>END OF PROJECT FILE</span><button id="nextProject">NEXT PROJECT ↗</button></div></div></article></div>
-  <div class="lightbox" id="lightbox" aria-hidden="true"><button id="lightboxClose" aria-label="Close image">×</button><img id="lightboxImage" alt="Expanded project image"></div>
+  <div class="project-overlay" id="projectOverlay" aria-hidden="true">
+    <div class="overlay-backdrop" data-close></div>
+    <article class="project-panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+      <div class="panel-top">
+        <span class="panel-kicker"><span data-es="ARCHIVO DE PROYECTO" data-en="PROJECT ARCHIVE">ARCHIVO DE PROYECTO</span> <b id="panelNumber">01</b></span>
+        <button class="close-panel" id="closePanel" type="button"><span data-es="CERRAR" data-en="CLOSE">CERRAR</span> <span class="close-x">×</span></button>
+      </div>
+      <div class="panel-scroll">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker" id="panelCategory">PROJECT CATEGORY</div>
+            <h2 id="panelTitle">Project title</h2>
+          </div>
+          <span class="panel-count" id="panelCount">01 / 04</span>
+        </div>
+        <p class="panel-description" id="panelDescription"></p>
+        <div class="panel-content" id="panelContent"></div>
+        <div class="panel-footer">
+          <span data-es="FIN DE LA FICHA" data-en="END OF PROJECT FILE">FIN DE LA FICHA</span>
+          <button id="nextProject" type="button" data-es="SIGUIENTE PROYECTO ↗" data-en="NEXT PROJECT ↗">SIGUIENTE PROYECTO ↗</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button id="lightboxClose" type="button" aria-label="Close image">×</button>
+    <img id="lightboxImage" alt="Expanded project image">
+  </div>
   <script src="script.js"></script>
 </body></html>
