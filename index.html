@@ -77,7 +77,16 @@
         <div class="about-copy">
           <p data-es="Estudio Ingeniería Biomédica y colaboro en el laboratorio de biotecnología de Deusto. Me interesan los proyectos que mezclan distintas áreas: procesar imágenes médicas, trabajar con señales biológicas, programar herramientas o diseñar circuitos." data-en="I study Biomedical Engineering and work with the Deusto biotechnology lab. I'm interested in projects that bring different fields together: processing medical images, working with biological signals, programming tools or designing circuits.">Estudio Ingeniería Biomédica y colaboro en el laboratorio de biotecnología de Deusto. Me interesan los proyectos que mezclan distintas áreas: procesar imágenes médicas, trabajar con señales biológicas, programar herramientas o diseñar circuitos.</p>
           <p data-es="Fuera de la universidad, disfruto tocando la guitarra, entrenando jiu-jitsu brasileño y dedicando tiempo a proyectos personales." data-en="Outside university, I enjoy playing guitar, training Brazilian jiu-jitsu and spending time on personal projects.">Fuera de la universidad, disfruto tocando la guitarra, entrenando jiu-jitsu brasileño y dedicando tiempo a proyectos personales.</p>
-          <div class="skills"><span>PYTHON</span><span>MATLAB</span><span>MEDIAPIPE</span><span>SPM12</span><span>ITK-SNAP</span><span>WORDPRESS</span><span>PSPICE</span><span>OPENCV</span></div>
+          <div class="skills" role="group" aria-label="Filtrar proyectos por tecnología">
+            <button type="button" class="skill-btn" data-skill="PYTHON">PYTHON</button>
+            <button type="button" class="skill-btn" data-skill="MATLAB">MATLAB</button>
+            <button type="button" class="skill-btn" data-skill="MEDIAPIPE">MEDIAPIPE</button>
+            <button type="button" class="skill-btn" data-skill="SPM12">SPM12</button>
+            <button type="button" class="skill-btn" data-skill="ITK-SNAP">ITK-SNAP</button>
+            <button type="button" class="skill-btn" data-skill="WORDPRESS">WORDPRESS</button>
+            <button type="button" class="skill-btn" data-skill="PSPICE">PSPICE</button>
+            <button type="button" class="skill-btn" data-skill="OPENCV">OPENCV</button>
+          </div>
         </div>
       </div>
     </section>
@@ -167,6 +176,10 @@
         </div>
         <p data-es="Una selección de proyectos académicos y personales. De la imagen médica a la visión por computador y la electrónica." data-en="A selection of academic and personal projects, from medical imaging to computer vision and electronics.">Una selección de proyectos académicos y personales. De la imagen médica a la visión por computador y la electrónica.</p>
       </div>
+      <div class="skill-filter-bar" id="skillFilterBar" hidden>
+        <span id="skillFilterText"></span>
+        <button type="button" id="clearSkillFilter" data-es="Mostrar todos ×" data-en="Show all ×">Mostrar todos ×</button>
+      </div>
       <div class="project-list">
         <button class="project-row project-featured" type="button" data-open="mrgfus">
           <div class="project-number">01 <span> / 04</span></div>
@@ -241,6 +254,13 @@
         </button>
       </div>
       <div class="projects-foot"><span data-es="CUATRO PROYECTOS / ENFOQUE MULTIDISCIPLINAR" data-en="FOUR PROJECTS / MULTIDISCIPLINARY APPROACH">CUATRO PROYECTOS / ENFOQUE MULTIDISCIPLINAR</span><span data-es="SELECCIONA UN PROYECTO PARA EXPLORAR &lt;b&gt;↗&lt;/b&gt;" data-en="SELECT A PROJECT TO EXPLORE &lt;b&gt;↗&lt;/b&gt;">SELECCIONA UN PROYECTO PARA EXPLORAR <b>↗</b></span></div>
+      <div class="next-steps" aria-label="En curso y siguientes pasos">
+        <div class="next-steps-label"><span class="status-dot"></span><span data-es="EN CURSO / SIGUIENTES PASOS" data-en="IN PROGRESS / NEXT STEPS">EN CURSO / SIGUIENTES PASOS</span></div>
+        <div class="next-steps-grid">
+          <p data-es="<strong>Eye Tracker:</strong> reducir el error medio de ~100 px mediante filtrado adaptativo y más datos de calibración sin depender de cámaras infrarrojas." data-en="<strong>Eye Tracker:</strong> reduce the ~100 px average error through adaptive filtering and better calibration data without relying on infrared cameras."><strong>Eye Tracker:</strong> reducir el error medio de ~100 px mediante filtrado adaptativo y más datos de calibración sin depender de cámaras infrarrojas.</p>
+          <p data-es="<strong>Electrónica y bioseñales:</strong> iterar el pedal de distorsión en PCB y seguir explorando proyectos que conecten instrumentación analógica y análisis de datos en Python." data-en="<strong>Electronics &amp; biosignals:</strong> iterate the distortion pedal on a custom PCB and keep building projects linking analog instrumentation with Python data analysis."><strong>Electrónica y bioseñales:</strong> iterar el pedal de distorsión en PCB y seguir explorando proyectos que conecten instrumentación analógica y análisis de datos en Python.</p>
+        </div>
+      </div>
     </section>
 
     <section class="contact-section page-width reveal" id="contact">
@@ -296,4 +316,6 @@
     <button id="lightboxNext" class="lightbox-nav lightbox-next" type="button" aria-label="Siguiente imagen">›</button>
   </div>
   <script src="script.js"></script>
+  <!-- Analítica ligera sin cookies (GoatCounter): sustituye TU-SUBDOMINIO por el tuyo en goatcounter.com -->
+  <!-- <script data-goatcounter="https://TU-SUBDOMINIO.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
 </body></html>
