@@ -486,8 +486,8 @@
 
       // Subtle outer glow
       const glow = ctx.createRadialGradient(cx, cy, 1, cx, cy, rx * 1.45);
-      glow.addColorStop(0, 'rgba(99, 220, 229, 0.22)');
-      glow.addColorStop(1, 'rgba(99, 220, 229, 0)');
+      glow.addColorStop(0, 'rgba(167, 196, 181, 0.16)');
+      glow.addColorStop(1, 'rgba(167, 196, 181, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(cx, cy, rx * 1.45, 0, Math.PI * 2);
@@ -501,9 +501,9 @@
       ctx.quadraticCurveTo(cx, cy + ry * 1.55, cx - rx, cy);
       ctx.closePath();
 
-      ctx.fillStyle = 'rgba(6, 18, 28, 0.9)';
+      ctx.fillStyle = 'rgba(20, 20, 18, 0.92)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(130, 232, 238, 0.85)';
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.85)';
       ctx.lineWidth = 1.25;
       ctx.stroke();
 
@@ -518,16 +518,16 @@
 
       const irisGrad = ctx.createRadialGradient(ix, iy, ir * 0.18, ix, iy, ir);
       irisGrad.addColorStop(0, '#071119');
-      irisGrad.addColorStop(0.45, '#195c6c');
-      irisGrad.addColorStop(0.82, '#63dce5');
-      irisGrad.addColorStop(1, 'rgba(99, 220, 229, 0.35)');
+      irisGrad.addColorStop(0.45, '#2b4c3f');
+      irisGrad.addColorStop(0.82, '#7fa693');
+      irisGrad.addColorStop(1, 'rgba(127, 166, 147, 0.35)');
       ctx.fillStyle = irisGrad;
       ctx.beginPath();
       ctx.arc(ix, iy, ir, 0, Math.PI * 2);
       ctx.fill();
 
       // Precision iris ring ticks
-      ctx.strokeStyle = 'rgba(195, 250, 253, 0.72)';
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.7)';
       ctx.lineWidth = 0.8;
       ctx.beginPath();
       ctx.arc(ix, iy, ir * 0.86, 0, Math.PI * 2);
@@ -540,7 +540,7 @@
       ctx.fill();
 
       // Specular highlight
-      ctx.fillStyle = 'rgba(235, 254, 255, 0.92)';
+      ctx.fillStyle = 'rgba(250, 246, 238, 0.92)';
       ctx.beginPath();
       ctx.arc(ix - ir * 0.28, iy - ir * 0.28, ir * 0.16, 0, Math.PI * 2);
       ctx.fill();
@@ -550,7 +550,7 @@
       // Corner tracking reticle ticks around iris
       const bracketR = rx * 1.18;
       const bLen = 4;
-      ctx.strokeStyle = 'rgba(99, 220, 229, 0.42)';
+      ctx.strokeStyle = 'rgba(224, 98, 62, 0.48)';
       ctx.lineWidth = 1;
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
         const bx = cx + sx * bracketR;
@@ -563,7 +563,7 @@
       });
 
       // Tiny landmark dots at eye corners
-      ctx.fillStyle = '#a7f6fa';
+      ctx.fillStyle = '#e8e1d3';
       [cx - rx, cx + rx].forEach(px => {
         ctx.beginPath();
         ctx.arc(px, cy, 1.5, 0, Math.PI * 2);
@@ -613,7 +613,7 @@
       const scale = Math.min(width * 0.31, height * 0.43);
 
       // Subtle camera frame guides
-      ctx.strokeStyle = 'rgba(99, 220, 229, 0.08)';
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.09)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(centerX, 8); ctx.lineTo(centerX, height - 8);
@@ -621,7 +621,7 @@
       ctx.stroke();
 
       // Delicate triangulation mesh
-      ctx.strokeStyle = 'rgba(99, 220, 229, 0.16)';
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.16)';
       ctx.lineWidth = 0.8;
       drawPolyline(contour, centerX, centerY, scale, true);
 
@@ -646,19 +646,19 @@
       drawEdge(jaw[5], lowerLip[2], centerX, centerY, scale);
 
       // Feature contours
-      ctx.strokeStyle = 'rgba(99, 220, 229, 0.36)';
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.38)';
       ctx.lineWidth = 1;
       drawPolyline(leftBrow, centerX, centerY, scale);
       drawPolyline(rightBrow, centerX, centerY, scale);
       drawPolyline(noseBridge, centerX, centerY, scale);
       drawPolyline(noseBase, centerX, centerY, scale);
-      ctx.strokeStyle = 'rgba(99, 220, 229, 0.28)';
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.3)';
       drawPolyline(upperLip, centerX, centerY, scale);
       drawPolyline(lowerLip, centerX, centerY, scale);
 
       // Landmark nodes
       const allPts = [...contour, ...leftBrow, ...rightBrow, ...noseBridge, ...noseBase, ...upperLip, ...lowerLip, ...cheeks];
-      ctx.fillStyle = 'rgba(141, 235, 240, 0.65)';
+      ctx.fillStyle = 'rgba(232, 225, 211, 0.65)';
       allPts.forEach(pt => {
         const [px, py] = project(pt, centerX, centerY, scale);
         ctx.beginPath();
@@ -673,7 +673,7 @@
       // Faint gaze vector converging toward target point
       const targetX = centerX + state.cx * (width * 0.34);
       const targetY = centerY + state.cy * (height * 0.28);
-      ctx.strokeStyle = 'rgba(99, 220, 229, 0.22)';
+      ctx.strokeStyle = 'rgba(167, 196, 181, 0.16)';
       ctx.lineWidth = 0.85;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
@@ -685,11 +685,11 @@
       ctx.setLineDash([]);
 
       // Small gaze lock dot
-      ctx.strokeStyle = 'rgba(99, 220, 229, 0.55)';
+      ctx.strokeStyle = 'rgba(224, 98, 62, 0.68)';
       ctx.beginPath();
       ctx.arc(targetX, targetY, 4.5, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = '#63dce5';
+      ctx.fillStyle = '#e0623e';
       ctx.beginPath();
       ctx.arc(targetX, targetY, 1.4, 0, Math.PI * 2);
       ctx.fill();
@@ -708,5 +708,290 @@
       if (!reducedMotion) requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
+  }
+
+  // 3D Procedural Brain & VIM Stereotactic Target animation (MRgFUS card)
+  const brainCanvas = $('#brainCanvas');
+  const brainHud = $('#brainHud');
+  if (brainCanvas) {
+    const ctx = brainCanvas.getContext('2d');
+    const container = brainCanvas.parentElement;
+
+    const points = [];
+    const connections = [];
+
+    // Generate two realistic cerebral hemispheres with subtle cortical gyri folding
+    const hemispheres = [-1, 1];
+    const rings = 18;
+    const segs = 26;
+
+    hemispheres.forEach(side => {
+      const hemiPts = [];
+      for (let i = 0; i <= rings; i++) {
+        const v = i / rings;
+        const phi = v * Math.PI; // 0..PI (top to bottom)
+        const sinPhi = Math.sin(phi);
+        const cosPhi = Math.cos(phi);
+
+        for (let j = 0; j < segs; j++) {
+          const u = j / segs;
+          const theta = u * Math.PI * 2;
+
+          // Base ellipsoid shape (wider back, tapered front, rounded top)
+          let x = Math.cos(theta) * sinPhi * 0.44;
+          let y = cosPhi * 0.62;
+          let z = Math.sin(theta) * sinPhi * 0.88;
+
+          // Flatten medial wall (longitudinal fissure between hemispheres)
+          if (side === -1 && x > 0.04) x = 0.04 + (x - 0.04) * 0.14;
+          if (side === 1 && x < -0.04) x = -0.04 + (x + 0.04) * 0.14;
+
+          // Subtle temporal lobe bulge and lower flattening
+          if (y > 0.18 && Math.abs(z) < 0.48) {
+            x *= 1.12;
+            y -= 0.05 * Math.cos(z * 3.1);
+          }
+          if (y > 0.36) y = 0.36 + (y - 0.36) * 0.42;
+
+          // Cortical gyri/sulci organic ripple
+          const ripple =
+            0.032 * Math.sin(phi * 7 + theta * 5) +
+            0.024 * Math.cos(phi * 11 - theta * 4) +
+            0.015 * Math.sin(z * 12 + y * 9);
+
+          x += side * (0.28 + Math.abs(ripple) * 0.4);
+          y += ripple * 0.55;
+          z += ripple * 0.65;
+
+          const idx = points.length;
+          points.push({ x, y, z, side, type: 'cortex' });
+          hemiPts.push({ idx, i, j });
+        }
+      }
+
+      // Connect nearby surface points to suggest cortical mesh
+      for (let i = 0; i < rings; i++) {
+        for (let j = 0; j < segs; j++) {
+          const a = hemiPts[i * segs + j].idx;
+          const b = hemiPts[i * segs + ((j + 1) % segs)].idx;
+          const c = hemiPts[(i + 1) * segs + j].idx;
+          if ((i + j) % 2 === 0) connections.push([a, b]);
+          if (i % 2 === 0 && j % 2 === 0) connections.push([a, c]);
+        }
+      }
+    });
+
+    // Cerebellum cluster (rear-bottom)
+    for (let i = 0; i < 60; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const t = Math.random() * Math.PI * 2;
+      const p = Math.acos(2 * Math.random() - 1);
+      const r = 0.24 + Math.random() * 0.05;
+      points.push({
+        x: side * 0.22 + r * Math.sin(p) * Math.cos(t) * 1.15,
+        y: 0.42 + r * Math.cos(p) * 0.68,
+        z: -0.52 + r * Math.sin(p) * Math.sin(t) * 0.85,
+        side,
+        type: 'cerebellum'
+      });
+    }
+
+    // Brainstem hint
+    for (let i = 0; i < 24; i++) {
+      const frac = i / 23;
+      const angle = (i * 2.399);
+      const rad = 0.11 * (1 - frac * 0.28);
+      points.push({
+        x: Math.cos(angle) * rad,
+        y: 0.36 + frac * 0.42,
+        z: -0.18 - frac * 0.16 + Math.sin(angle) * rad * 0.8,
+        side: 0,
+        type: 'stem'
+      });
+    }
+
+    // Target VIM nucleus (inside left thalamus)
+    const vimTarget = { x: -0.19, y: 0.02, z: -0.02 };
+
+    const bState = {
+      rotY: 0.6,
+      rotX: -0.22,
+      targetRotY: 0.6,
+      targetRotX: -0.22,
+      hover: false,
+      time: 0
+    };
+
+    let bw = 360, bh = 218, bdpr = 1;
+    function resizeBrain() {
+      const rect = container.getBoundingClientRect();
+      bw = Math.max(140, rect.width);
+      bh = Math.max(120, rect.height);
+      bdpr = Math.min(window.devicePixelRatio || 1, 2);
+      brainCanvas.width = Math.round(bw * bdpr);
+      brainCanvas.height = Math.round(bh * bdpr);
+      ctx.setTransform(bdpr, 0, 0, bdpr, 0, 0);
+    }
+    resizeBrain();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resizeBrain).observe(container);
+    } else {
+      window.addEventListener('resize', resizeBrain);
+    }
+
+    container.addEventListener('pointermove', event => {
+      const rect = container.getBoundingClientRect();
+      const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      bState.targetRotY = nx * 1.45;
+      bState.targetRotX = -0.18 + ny * 0.48;
+      bState.hover = true;
+    });
+    container.addEventListener('pointerleave', () => {
+      bState.hover = false;
+    });
+
+    function project3D(p, cx, cy, scale, cosY, sinY, cosX, sinX) {
+      // Rotate around Y
+      const x1 = p.x * cosY + p.z * sinY;
+      const z1 = -p.x * sinY + p.z * cosY;
+      // Rotate around X
+      const y2 = p.y * cosX - z1 * sinX;
+      const z2 = p.y * sinX + z1 * cosX;
+
+      const fov = 3.2;
+      const persp = fov / (fov - z2);
+      return {
+        sx: cx + x1 * scale * persp,
+        sy: cy + y2 * scale * persp,
+        z: z2,
+        persp
+      };
+    }
+
+    function drawBrain(dt) {
+      bState.time += dt;
+
+      if (!bState.hover && !reducedMotion) {
+        bState.targetRotY += dt * 0.36;
+        bState.targetRotX = -0.2 + Math.sin(bState.time * 0.4) * 0.1;
+      }
+
+      const lerp = reducedMotion ? 1 : 0.08;
+      bState.rotY += (bState.targetRotY - bState.rotY) * lerp;
+      bState.rotX += (bState.targetRotX - bState.rotX) * lerp;
+
+      ctx.clearRect(0, 0, bw, bh);
+
+      const cx = bw * 0.5;
+      const cy = bh * 0.49;
+      const scale = Math.min(bw * 0.36, bh * 0.54);
+
+      const cosY = Math.cos(bState.rotY);
+      const sinY = Math.sin(bState.rotY);
+      const cosX = Math.cos(bState.rotX);
+      const sinX = Math.sin(bState.rotX);
+
+      // Subtle stereotactic grid ring behind brain
+      ctx.strokeStyle = 'rgba(232, 225, 211, 0.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + scale * 0.62, scale * 0.92, scale * 0.16, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const projected = points.map(p => ({
+        ...project3D(p, cx, cy, scale, cosY, sinY, cosX, sinX),
+        type: p.type,
+        side: p.side
+      }));
+
+      // Draw cortical wireframe edges
+      ctx.lineWidth = 0.65;
+      connections.forEach(([aIdx, bIdx]) => {
+        const a = projected[aIdx];
+        const b = projected[bIdx];
+        const avgZ = (a.z + b.z) * 0.5;
+        const alpha = Math.max(0.03, Math.min(0.24, 0.11 + avgZ * 0.12));
+        ctx.strokeStyle = `rgba(226, 219, 204, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+      });
+
+      // Draw depth-attenuated brain points
+      const sorted = projected.slice().sort((a, b) => a.z - b.z);
+      sorted.forEach(pt => {
+        const depth = Math.max(0, Math.min(1, (pt.z + 1.0) / 2.0));
+        if (pt.type === 'cerebellum') {
+          ctx.fillStyle = `rgba(130, 168, 152, ${(0.2 + depth * 0.56).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, 1.0 + depth * 0.8, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pt.type === 'stem') {
+          ctx.fillStyle = `rgba(186, 179, 165, ${(0.18 + depth * 0.46).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, 0.9 + depth * 0.7, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = `rgba(237, 230, 216, ${(0.14 + depth * 0.7).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, 0.75 + depth * 1.15, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Project & render glowing VIM thalamic target + ultrasound pulse
+      const tProj = project3D(vimTarget, cx, cy, scale, cosY, sinY, cosX, sinX);
+      const pulse = (bState.time * 0.85) % 1;
+      const ringR = (6 + pulse * 26) * tProj.persp;
+      const ringAlpha = (1 - pulse) * 0.72;
+
+      const glow = ctx.createRadialGradient(tProj.sx, tProj.sy, 1, tProj.sx, tProj.sy, 22 * tProj.persp);
+      glow.addColorStop(0, 'rgba(224, 98, 62, 0.95)');
+      glow.addColorStop(0.35, 'rgba(224, 98, 62, 0.35)');
+      glow.addColorStop(1, 'rgba(224, 98, 62, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(tProj.sx, tProj.sy, 22 * tProj.persp, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Expanding MRgFUS focal wave ring
+      ctx.strokeStyle = `rgba(224, 98, 62, ${ringAlpha.toFixed(3)})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(tProj.sx, tProj.sy, ringR, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Core target dot
+      ctx.fillStyle = '#fff3ec';
+      ctx.beginPath();
+      ctx.arc(tProj.sx, tProj.sy, 2.8 * tProj.persp, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Tiny crosshair around target
+      ctx.strokeStyle = 'rgba(224, 98, 62, 0.84)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(tProj.sx - 8, tProj.sy); ctx.lineTo(tProj.sx - 4, tProj.sy);
+      ctx.moveTo(tProj.sx + 4, tProj.sy); ctx.lineTo(tProj.sx + 8, tProj.sy);
+      ctx.moveTo(tProj.sx, tProj.sy - 8); ctx.lineTo(tProj.sx, tProj.sy - 4);
+      ctx.moveTo(tProj.sx, tProj.sy + 4); ctx.lineTo(tProj.sx, tProj.sy + 8);
+      ctx.stroke();
+
+      if (brainHud) {
+        const deg = Math.round((((bState.rotY * 180) / Math.PI) % 360 + 360) % 360);
+        brainHud.textContent = `VIM · ${String(deg).padStart(3, '0')}°`;
+      }
+    }
+
+    let bLast = performance.now();
+    function brainLoop(now) {
+      const dt = Math.min(0.05, (now - bLast) / 1000);
+      bLast = now;
+      drawBrain(dt);
+      if (!reducedMotion) requestAnimationFrame(brainLoop);
+    }
+    requestAnimationFrame(brainLoop);
   }
 })();
