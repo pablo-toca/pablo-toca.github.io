@@ -1,6 +1,7 @@
 (() => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const uiText = {
     es: {
@@ -266,6 +267,11 @@
 
   $$('[data-open]').forEach(button => {
     button.addEventListener('click', () => renderProject(button.dataset.open));
+    button.addEventListener('pointermove', event => {
+      const rect = button.getBoundingClientRect();
+      button.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      button.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    });
   });
   $('#closePanel')?.addEventListener('click', closeProject);
   $$('[data-close]').forEach(element => element.addEventListener('click', closeProject));
@@ -295,7 +301,7 @@
   });
   $$('.main-nav a').forEach(link => link.addEventListener('click', closeMenu));
 
-  // Full ES/EN language switcher (preserves inline emphasis and refreshes open modal)
+  // Full ES/EN language switcher
   const languageButton = $('#language');
   function setLanguage(next) {
     language = next;
@@ -313,7 +319,7 @@
   }
   languageButton?.addEventListener('click', () => setLanguage(language === 'es' ? 'en' : 'es'));
 
-  // Project image lightbox (click + keyboard support)
+  // Project image lightbox
   const lightbox = $('#lightbox');
   const lightboxImage = $('#lightboxImage');
   function openLightbox(image) {
@@ -350,46 +356,357 @@
     if (event.target === lightbox) closeLightbox();
   });
 
-  // Decorative eye-landmark mesh in the Eye Tracker project artwork.
-  const dots = $('#cardMeshDots');
-  const lines = $('#cardMeshLines');
-  const eyeArt = $('.eye-demo');
-  if (dots && lines) {
-    const pts = [];
-    for (let y = 35; y <= 190; y += 17) {
-      for (let x = 35; x <= 325; x += 17) {
-        const nx = (x - 180) / 150, ny = (y - 112) / 92;
-        if (nx * nx + ny * ny < 1) pts.push({ x, y });
-      }
-    }
-    pts.forEach((point, index) => {
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circle.setAttribute('cx', point.x);
-      circle.setAttribute('cy', point.y);
-      circle.setAttribute('r', index % 5 === 0 ? '2.1' : '1.35');
-      dots.append(circle);
-      pts.slice(index + 1).forEach(other => {
-        const distance = Math.hypot(point.x - other.x, point.y - other.y);
-        if (distance < 25) {
-          const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          line.setAttribute('d', `M${point.x},${point.y} L${other.x},${other.y}`);
-          lines.append(line);
+  // Subtle scroll reveal
+  const reveals = $$('.reveal');
+  if (reducedMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(el => el.classList.add('visible'));
+  } else {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
         }
       });
-    });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
   }
-  if (eyeArt) {
-    eyeArt.addEventListener('pointermove', event => {
-      const rect = eyeArt.getBoundingClientRect();
-      const dx = ((event.clientX - rect.left) / rect.width - 0.5) * 9;
-      const dy = ((event.clientY - rect.top) / rect.height - 0.5) * 6;
-      ['pupilLeft', 'pupilRight'].forEach(id => {
-        const pupil = $('#' + id);
-        pupil?.setAttribute('transform', `translate(${dx} ${dy})`);
+
+  // High-precision MediaPipe-inspired Face & Iris Tracker canvas
+  const canvas = $('#faceTrackerCanvas');
+  const gazeHud = $('#gazeHud');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    const container = canvas.parentElement;
+
+    // Normalized anatomical landmarks (x, y, z depth for 3D parallax)
+    const jaw = [
+      [-0.78, -0.22, 0.1], [-0.74, 0.08, 0.18], [-0.63, 0.38, 0.25],
+      [-0.44, 0.65, 0.34], [-0.22, 0.84, 0.42], [0, 0.91, 0.46],
+      [0.22, 0.84, 0.42], [0.44, 0.65, 0.34], [0.63, 0.38, 0.25],
+      [0.74, 0.08, 0.18], [0.78, -0.22, 0.1]
+    ];
+    const forehead = [
+      [-0.72, -0.48, 0.16], [-0.52, -0.74, 0.24], [-0.26, -0.88, 0.3],
+      [0, -0.92, 0.32], [0.26, -0.88, 0.3], [0.52, -0.74, 0.24], [0.72, -0.48, 0.16]
+    ];
+    const contour = [...forehead, ...jaw.slice().reverse()];
+
+    const leftBrow = [[-0.56, -0.32, 0.55], [-0.41, -0.41, 0.64], [-0.24, -0.38, 0.66], [-0.12, -0.31, 0.62]];
+    const rightBrow = leftBrow.map(([x, y, z]) => [-x, y, z]);
+
+    const noseBridge = [[0, -0.36, 0.72], [0, -0.14, 0.86], [0, 0.09, 0.98], [0, 0.23, 0.92]];
+    const noseBase = [[-0.17, 0.24, 0.74], [-0.08, 0.28, 0.85], [0, 0.29, 0.88], [0.08, 0.28, 0.85], [0.17, 0.24, 0.74]];
+
+    const upperLip = [[-0.29, 0.49, 0.62], [-0.14, 0.45, 0.72], [0, 0.47, 0.75], [0.14, 0.45, 0.72], [0.29, 0.49, 0.62]];
+    const lowerLip = [[-0.29, 0.49, 0.62], [-0.14, 0.58, 0.7], [0, 0.61, 0.73], [0.14, 0.58, 0.7], [0.29, 0.49, 0.62]];
+
+    const cheeks = [
+      [-0.52, 0.08, 0.52], [-0.36, 0.22, 0.64],
+      [0.52, 0.08, 0.52], [0.36, 0.22, 0.64]
+    ];
+
+    const state = {
+      tx: 0, ty: 0, // target normalized pointer (-1..1)
+      cx: 0, cy: 0, // smoothed gaze
+      hover: false,
+      blink: 0,     // 0 = open, 1 = closed
+      nextBlink: 2.2,
+      blinkPhase: -1,
+      time: 0
+    };
+
+    let width = 320, height = 172, dpr = 1;
+    function resize() {
+      const rect = container.getBoundingClientRect();
+      width = Math.max(120, rect.width);
+      height = Math.max(100, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resize).observe(container);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+
+    container.addEventListener('pointermove', event => {
+      const rect = container.getBoundingClientRect();
+      state.tx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+      state.ty = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+      state.hover = true;
+    });
+    container.addEventListener('pointerleave', () => {
+      state.hover = false;
+    });
+    container.addEventListener('pointerdown', () => {
+      if (state.blinkPhase < 0) state.blinkPhase = 0;
+    });
+
+    const project = (pt, centerX, centerY, scale) => {
+      const [x, y, z] = pt;
+      const depthShiftX = state.cx * 11 * z;
+      const depthShiftY = state.cy * 7 * z;
+      return [
+        centerX + x * scale * 0.92 + depthShiftX,
+        centerY + y * scale + depthShiftY
+      ];
+    };
+
+    const drawPolyline = (pts, centerX, centerY, scale, closed = false) => {
+      ctx.beginPath();
+      pts.forEach((pt, idx) => {
+        const [px, py] = project(pt, centerX, centerY, scale);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
       });
-    });
-    eyeArt.addEventListener('pointerleave', () => {
-      ['pupilLeft', 'pupilRight'].forEach(id => $('#' + id)?.removeAttribute('transform'));
-    });
+      if (closed) ctx.closePath();
+      ctx.stroke();
+    };
+
+    const drawEdge = (a, b, centerX, centerY, scale) => {
+      const [ax, ay] = project(a, centerX, centerY, scale);
+      const [bx, by] = project(b, centerX, centerY, scale);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+    };
+
+    function drawEye(side, centerX, centerY, scale, openFactor) {
+      const ex = side * 0.34;
+      const ey = -0.14;
+      const ez = 0.72;
+      const [cx, cy] = project([ex, ey, ez], centerX, centerY, scale);
+      const rx = scale * 0.165;
+      const ry = Math.max(1.2, scale * 0.088 * openFactor);
+
+      // Subtle outer glow
+      const glow = ctx.createRadialGradient(cx, cy, 1, cx, cy, rx * 1.45);
+      glow.addColorStop(0, 'rgba(99, 220, 229, 0.22)');
+      glow.addColorStop(1, 'rgba(99, 220, 229, 0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rx * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Almond eyelid contour + clip
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx - rx, cy);
+      ctx.quadraticCurveTo(cx, cy - ry * 1.7, cx + rx, cy);
+      ctx.quadraticCurveTo(cx, cy + ry * 1.55, cx - rx, cy);
+      ctx.closePath();
+
+      ctx.fillStyle = 'rgba(6, 18, 28, 0.9)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(130, 232, 238, 0.85)';
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      ctx.clip();
+
+      // Iris & pupil
+      const gx = state.cx * rx * 0.38;
+      const gy = state.cy * Math.min(ry, scale * 0.085) * 0.42;
+      const ix = cx + gx;
+      const iy = cy + gy;
+      const ir = scale * 0.072;
+
+      const irisGrad = ctx.createRadialGradient(ix, iy, ir * 0.18, ix, iy, ir);
+      irisGrad.addColorStop(0, '#071119');
+      irisGrad.addColorStop(0.45, '#195c6c');
+      irisGrad.addColorStop(0.82, '#63dce5');
+      irisGrad.addColorStop(1, 'rgba(99, 220, 229, 0.35)');
+      ctx.fillStyle = irisGrad;
+      ctx.beginPath();
+      ctx.arc(ix, iy, ir, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Precision iris ring ticks
+      ctx.strokeStyle = 'rgba(195, 250, 253, 0.72)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.arc(ix, iy, ir * 0.86, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Pupil
+      ctx.fillStyle = '#04090f';
+      ctx.beginPath();
+      ctx.arc(ix, iy, ir * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Specular highlight
+      ctx.fillStyle = 'rgba(235, 254, 255, 0.92)';
+      ctx.beginPath();
+      ctx.arc(ix - ir * 0.28, iy - ir * 0.28, ir * 0.16, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Corner tracking reticle ticks around iris
+      const bracketR = rx * 1.18;
+      const bLen = 4;
+      ctx.strokeStyle = 'rgba(99, 220, 229, 0.42)';
+      ctx.lineWidth = 1;
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy]) => {
+        const bx = cx + sx * bracketR;
+        const by = cy + sy * (scale * 0.125);
+        ctx.beginPath();
+        ctx.moveTo(bx, by - sy * bLen);
+        ctx.lineTo(bx, by);
+        ctx.lineTo(bx - sx * bLen, by);
+        ctx.stroke();
+      });
+
+      // Tiny landmark dots at eye corners
+      ctx.fillStyle = '#a7f6fa';
+      [cx - rx, cx + rx].forEach(px => {
+        ctx.beginPath();
+        ctx.arc(px, cy, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      return [ix, iy];
+    }
+
+    function drawFrame(dt) {
+      state.time += dt;
+
+      // Gentle autonomous gaze scan when idle
+      if (!state.hover && !reducedMotion) {
+        state.tx = Math.sin(state.time * 0.85) * 0.52;
+        state.ty = Math.cos(state.time * 0.55) * 0.34;
+      }
+
+      // Smooth exponential damping
+      const lerp = reducedMotion ? 1 : 0.12;
+      state.cx += (state.tx - state.cx) * lerp;
+      state.cy += (state.ty - state.cy) * lerp;
+
+      // Natural blinking
+      if (!reducedMotion) {
+        state.nextBlink -= dt;
+        if (state.nextBlink <= 0 && state.blinkPhase < 0) {
+          state.blinkPhase = 0;
+          state.nextBlink = 3.2 + Math.random() * 2.4;
+        }
+        if (state.blinkPhase >= 0) {
+          state.blinkPhase += dt * 7.5;
+          if (state.blinkPhase >= Math.PI) {
+            state.blink = 0;
+            state.blinkPhase = -1;
+          } else {
+            state.blink = Math.sin(state.blinkPhase);
+          }
+        }
+      }
+      const openFactor = 1 - state.blink * 0.92;
+
+      ctx.clearRect(0, 0, width, height);
+
+      const centerX = width * 0.5;
+      const centerY = height * 0.49;
+      const scale = Math.min(width * 0.31, height * 0.43);
+
+      // Subtle camera frame guides
+      ctx.strokeStyle = 'rgba(99, 220, 229, 0.08)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(centerX, 8); ctx.lineTo(centerX, height - 8);
+      ctx.moveTo(14, centerY); ctx.lineTo(width - 14, centerY);
+      ctx.stroke();
+
+      // Delicate triangulation mesh
+      ctx.strokeStyle = 'rgba(99, 220, 229, 0.16)';
+      ctx.lineWidth = 0.8;
+      drawPolyline(contour, centerX, centerY, scale, true);
+
+      // Cross-face structural lines (MediaPipe style)
+      drawEdge(forehead[1], leftBrow[1], centerX, centerY, scale);
+      drawEdge(forehead[3], noseBridge[0], centerX, centerY, scale);
+      drawEdge(forehead[5], rightBrow[1], centerX, centerY, scale);
+      drawEdge(leftBrow[3], noseBridge[0], centerX, centerY, scale);
+      drawEdge(rightBrow[3], noseBridge[0], centerX, centerY, scale);
+      drawEdge(leftBrow[0], cheeks[0], centerX, centerY, scale);
+      drawEdge(rightBrow[0], cheeks[2], centerX, centerY, scale);
+      drawEdge(cheeks[0], cheeks[1], centerX, centerY, scale);
+      drawEdge(cheeks[2], cheeks[3], centerX, centerY, scale);
+      drawEdge(cheeks[1], noseBase[0], centerX, centerY, scale);
+      drawEdge(cheeks[3], noseBase[4], centerX, centerY, scale);
+      drawEdge(cheeks[1], upperLip[0], centerX, centerY, scale);
+      drawEdge(cheeks[3], upperLip[4], centerX, centerY, scale);
+      drawEdge(jaw[2], cheeks[0], centerX, centerY, scale);
+      drawEdge(jaw[8], cheeks[2], centerX, centerY, scale);
+      drawEdge(jaw[4], lowerLip[1], centerX, centerY, scale);
+      drawEdge(jaw[6], lowerLip[3], centerX, centerY, scale);
+      drawEdge(jaw[5], lowerLip[2], centerX, centerY, scale);
+
+      // Feature contours
+      ctx.strokeStyle = 'rgba(99, 220, 229, 0.36)';
+      ctx.lineWidth = 1;
+      drawPolyline(leftBrow, centerX, centerY, scale);
+      drawPolyline(rightBrow, centerX, centerY, scale);
+      drawPolyline(noseBridge, centerX, centerY, scale);
+      drawPolyline(noseBase, centerX, centerY, scale);
+      ctx.strokeStyle = 'rgba(99, 220, 229, 0.28)';
+      drawPolyline(upperLip, centerX, centerY, scale);
+      drawPolyline(lowerLip, centerX, centerY, scale);
+
+      // Landmark nodes
+      const allPts = [...contour, ...leftBrow, ...rightBrow, ...noseBridge, ...noseBase, ...upperLip, ...lowerLip, ...cheeks];
+      ctx.fillStyle = 'rgba(141, 235, 240, 0.65)';
+      allPts.forEach(pt => {
+        const [px, py] = project(pt, centerX, centerY, scale);
+        ctx.beginPath();
+        ctx.arc(px, py, 1.25, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Eyes with iris tracking
+      const leftIris = drawEye(-1, centerX, centerY, scale, openFactor);
+      const rightIris = drawEye(1, centerX, centerY, scale, openFactor);
+
+      // Faint gaze vector converging toward target point
+      const targetX = centerX + state.cx * (width * 0.34);
+      const targetY = centerY + state.cy * (height * 0.28);
+      ctx.strokeStyle = 'rgba(99, 220, 229, 0.22)';
+      ctx.lineWidth = 0.85;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(leftIris[0], leftIris[1]);
+      ctx.lineTo(targetX, targetY);
+      ctx.moveTo(rightIris[0], rightIris[1]);
+      ctx.lineTo(targetX, targetY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Small gaze lock dot
+      ctx.strokeStyle = 'rgba(99, 220, 229, 0.55)';
+      ctx.beginPath();
+      ctx.arc(targetX, targetY, 4.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#63dce5';
+      ctx.beginPath();
+      ctx.arc(targetX, targetY, 1.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Update telemetry HUD
+      if (gazeHud) {
+        gazeHud.textContent = `IRIS ${state.cx >= 0 ? '+' : ''}${state.cx.toFixed(2)}, ${state.cy >= 0 ? '+' : ''}${state.cy.toFixed(2)}`;
+      }
+    }
+
+    let lastTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      drawFrame(dt);
+      if (!reducedMotion) requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
   }
 })();
