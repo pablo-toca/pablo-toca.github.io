@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedal de distorsión · Pablo Toca Gutiérrez</title>
+  <meta name="description" content="Pedal de distorsión analógico para guitarra: diseño, simulación y montaje. Proyecto de Pablo Toca y Xabier Solagaistua.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Pablo Toca</a>
+  <nav aria-label="Principal" data-en-aria="Main">
+    <a href="index.html" data-en="Home">Inicio</a>
+    <a href="index.html#proyectos" data-en="Projects">Proyectos</a>
+    <a href="index.html#contacto" data-en="Contact">Contacto</a>
+    <button type="button" id="lang" class="lang" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main class="detail">
+  <a class="back" href="index.html#proyectos" data-en="← Back to projects">← Volver a proyectos</a>
+  <h1>Pedal de distorsión de guitarra</h1>
+  <p class="lead" data-en="Design, simulation and build of an analog distortion pedal for electric guitar.">Diseño, simulación y montaje de un pedal de distorsión analógico para guitarra eléctrica.</p>
+  <p class="actions"><a class="btn" href="media/memoria-pedal-distorsion.pdf" target="_blank" rel="noopener" data-en="Read the report (PDF)">Leer la memoria (PDF)</a></p>
+
+  <section>
+    <h2 data-en="Problem and context">Problema y contexto</h2>
+    <p data-en="Analog Electronics course project, done in a pair with Xabier Solagaistua. The goal was to turn the clean signal of an electric guitar into a powerful, sustained distortion, imitating a tube amplifier pushed to its limit. We started from a Wampler Pedals design and adapted it to the components we had in class.">Proyecto de la asignatura de Electrónica Analógica, hecho en pareja con Xabier Solagaistua. El objetivo era transformar la señal limpia de una guitarra eléctrica en una distorsión potente y sostenida, imitando la saturación de un amplificador de válvulas. Partimos de un diseño de Wampler Pedals y lo adaptamos a los componentes que teníamos en clase.</p>
+  </section>
+  <section>
+    <h2 data-en="How it works">Cómo funciona</h2>
+    <p data-en="The signal goes through six blocks in series:">La señal pasa por seis bloques en serie:</p><ol class="flow"><li data-en="Power: creates a 4.8 V virtual ground.">Alimentación: crea una tierra virtual de 4,8 V.</li><li data-en="Input filter: blocks radio-frequency noise and protects the treble.">Filtro inicial: bloquea ruido de radiofrecuencia y protege los agudos.</li><li data-en="First op-amp: the gain control.">Primer operacional: el control de ganancia.</li><li data-en="Second op-amp: amplifies about 47 times to break the wave.">Segundo operacional: amplifica unas 47 veces para romper la onda.</li><li data-en="Clipping: diodes and LEDs limit the peaks, plus the tone and volume controls.">Recorte: diodos y LEDs limitan las crestas, más el control de tono y el volumen.</li><li data-en="JFET buffer: lowers the output impedance to reach the amplifier without losing treble.">Buffer con JFET: baja la impedancia de salida para llegar al amplificador sin perder agudos.</li></ol>
+  </section>
+  <section>
+    <h2 data-en="Simulation">Simulación</h2>
+    <p data-en="We simulated it in PSpice with a 440 Hz signal. The second op-amp, powered from ground, saturates the negative half-wave, and the diodes flatten the signal before the transistor, the typical shape of a distortion pedal.">Lo simulamos en PSpice con una señal de 440 Hz. El segundo operacional, alimentado desde tierra, satura la semionda negativa, y los diodos aplastan la señal antes del transistor, la forma típica de un pedal de distorsión.</p>
+  </section>
+  <section>
+    <h2 data-en="Prototype and lab">Prototipo y laboratorio</h2>
+    <p data-en="We first built it module by module on a breadboard and measured it with a function generator and an oscilloscope. Then we tried to move the second module onto perfboard.">Primero lo montamos por módulos en protoboard y lo medimos con generador de funciones y osciloscopio. Después intentamos pasar el segundo módulo a una placa perforada.</p>
+    <div class="media"><figure><img src="media/pedal-osciloscopio.jpg" alt="Osciloscopio con la señal de entrada y la salida distorsionada" aria-label="Osciloscopio con la señal de entrada y la salida distorsionada" data-en-aria="Oscilloscope showing the input signal and the distorted output" loading="lazy" width="1400" height="787"><figcaption data-en="Input (yellow) and distorted output (green) on the oscilloscope.">Entrada (amarillo) y salida distorsionada (verde) en el osciloscopio.</figcaption></figure><figure><img src="media/pedal-placa.jpg" alt="Circuito soldado sobre placa perforada" aria-label="Circuito soldado sobre placa perforada" data-en-aria="Circuit soldered on perfboard" loading="lazy" width="1400" height="597"><figcaption data-en="Circuit assembled on perfboard.">Circuito montado en placa perforada.</figcaption></figure></div>
+    <div class="media"><figure><video controls playsinline preload="none" poster="media/pedal-video-4914-poster.jpg" aria-label="Vídeo del circuito en protoboard" data-en-aria="Video of the circuit on the breadboard"><source src="media/pedal-video-4914.mp4" type="video/mp4"></video><figcaption data-en="Circuit on the breadboard, measured with the oscilloscope.">Circuito en protoboard, medido con el osciloscopio.</figcaption></figure><figure><video controls playsinline preload="none" poster="media/pedal-video-4915-poster.jpg" aria-label="Segundo vídeo del circuito en protoboard" data-en-aria="Second video of the circuit on the breadboard"><source src="media/pedal-video-4915.mp4" type="video/mp4"></video><figcaption data-en="Another test of the circuit.">Otra prueba del circuito.</figcaption></figure></div>
+  </section>
+  <section>
+    <h2 data-en="Key takeaways">Qué aprendí</h2>
+    <p data-en="Building everything at once did not work, so we moved to validating module by module, which is how we found we had mixed up the JFET pins. The soldered version never worked: it was our first time soldering. Diagnosing real faults, like unwanted solder bridges and component tolerances, taught me what theory alone does not. The materials budget was 27.95 €.">Montar todo de golpe no funcionó, así que pasamos a validar módulo a módulo, y así encontramos que habíamos confundido las patas del JFET. La versión soldada no llegó a funcionar: era nuestra primera vez soldando. Diagnosticar fallos reales, como puentes de soldadura no deseados y tolerancias de componentes, me enseñó lo que la teoría sola no enseña. El presupuesto de materiales fue de 27,95 €.</p>
+  </section>
+  <section>
+    <h2 data-en="Tech stack">Tecnologías</h2>
+    <ul class="tags" aria-label="Tecnologías" data-en-aria="Technologies"><li>PSpice</li><li>LM358</li><li>JFET</li><li>Osciloscopio</li><li>Soldadura</li></ul>
+  </section>
+</main>
+
+<footer>Pablo Toca Gutiérrez · Bilbao</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
