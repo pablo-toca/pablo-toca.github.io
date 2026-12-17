@@ -9,14 +9,22 @@
       videosHeading: 'VÍDEOS / PRUEBAS DEL PROTOTIPO',
       toolsHeading: 'HERRAMIENTAS Y TECNOLOGÍAS',
       linksHeading: 'RECURSOS EXTERNOS',
-      langAria: 'Cambiar idioma a inglés'
+      langAria: 'Cambiar idioma a inglés',
+      menuAria: 'Abrir menú',
+      closeImageAria: 'Cerrar imagen',
+      copiedText: 'Copiado ✓',
+      copyText: 'Copiar email'
     },
     en: {
       imagesHeading: 'PROJECT IMAGES / FIGURES',
       videosHeading: 'VIDEOS / PROTOTYPE TESTS',
       toolsHeading: 'TOOLS & TECHNOLOGIES',
       linksHeading: 'EXTERNAL RESOURCES',
-      langAria: 'Switch language to Spanish'
+      langAria: 'Switch language to Spanish',
+      menuAria: 'Open menu',
+      closeImageAria: 'Close image',
+      copiedText: 'Copied ✓',
+      copyText: 'Copy email'
     }
   };
 
@@ -313,6 +321,8 @@
       languageButton.innerHTML = `${next === 'es' ? 'EN' : 'ES'} <span>↗</span>`;
       languageButton.setAttribute('aria-label', uiText[next].langAria);
     }
+    menuToggle?.setAttribute('aria-label', uiText[next].menuAria);
+    $('#lightboxClose')?.setAttribute('aria-label', uiText[next].closeImageAria);
     if (overlay?.classList.contains('open')) {
       renderProject(activeProject);
     }
@@ -322,8 +332,10 @@
   // Project image lightbox
   const lightbox = $('#lightbox');
   const lightboxImage = $('#lightboxImage');
+  let lastLightboxTrigger = null;
   function openLightbox(image) {
     if (!image || !lightbox || !lightboxImage) return;
+    lastLightboxTrigger = image;
     lightboxImage.src = image.src;
     lightboxImage.alt = image.alt;
     lightbox.classList.add('open');
@@ -337,6 +349,10 @@
     if (lightboxImage) {
       lightboxImage.src = '';
       lightboxImage.alt = '';
+    }
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+      lastLightboxTrigger.focus();
+      lastLightboxTrigger = null;
     }
   }
   panelContent?.addEventListener('click', event => {
@@ -993,5 +1009,263 @@
       if (!reducedMotion) requestAnimationFrame(brainLoop);
     }
     requestAnimationFrame(brainLoop);
+  }
+
+  // Copy email button
+  const copyEmailBtn = $('#copyEmail');
+  copyEmailBtn?.addEventListener('click', async () => {
+    const email = 'pablotocagutierrez@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const temp = document.createElement('input');
+      temp.value = email;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+    }
+    copyEmailBtn.textContent = uiText[language].copiedText;
+    copyEmailBtn.classList.add('copied');
+    setTimeout(() => {
+      copyEmailBtn.textContent = uiText[language].copyText;
+      copyEmailBtn.classList.remove('copied');
+    }, 2000);
+  });
+
+  // Basic focus trap inside open project modal
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || !overlay?.classList.contains('open') || lightbox?.classList.contains('open')) return;
+    const focusables = $$('button:not([disabled]), a[href], [tabindex="0"], video[controls]', overlay);
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  // Scroll progress bar
+  const scrollProgress = $('#scrollProgress');
+  function updateProgress() {
+    if (!scrollProgress) return;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    scrollProgress.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Section-aware subtle editorial animated background
+  const bgCanvas = $('#bgCanvas');
+  if (bgCanvas) {
+    const bctx = bgCanvas.getContext('2d');
+    const sections = ['home', 'about', 'experience', 'projects', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+    const weights = { home: 1, about: 0, experience: 0, projects: 0, contact: 0 };
+    let activeSection = 'home';
+
+    let vw = window.innerWidth, vh = window.innerHeight, dpr = 1;
+    function resizeBg() {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      bgCanvas.width = Math.round(vw * dpr);
+      bgCanvas.height = Math.round(vh * dpr);
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeBg();
+    window.addEventListener('resize', resizeBg);
+
+    function detectSection() {
+      const probe = window.scrollY + vh * 0.42;
+      let current = 'home';
+      for (const sec of sections) {
+        if (sec.offsetTop <= probe) current = sec.id;
+      }
+      activeSection = current;
+    }
+    window.addEventListener('scroll', detectSection, { passive: true });
+    detectSection();
+
+    // Seeded nodes for the "about" neural/cellular layer
+    const nodes = Array.from({ length: 24 }, (_, i) => ({
+      x: ((i * 73) % 100) / 100,
+      y: ((i * 41 + 17) % 100) / 100,
+      vx: Math.sin(i * 1.9) * 0.008,
+      vy: Math.cos(i * 1.3) * 0.006,
+      r: 1.4 + (i % 3) * 0.7
+    }));
+
+    function drawHomeLayer(alpha, t) {
+      if (alpha < 0.01) return;
+      bctx.save();
+      bctx.globalAlpha = alpha;
+      const cx = vw * 0.78;
+      const cy = vh * 0.44;
+      const baseR = Math.min(vw, vh) * 0.22;
+      bctx.lineWidth = 1;
+      for (let i = 0; i < 6; i++) {
+        bctx.strokeStyle = i % 2 === 0 ? 'rgba(184,74,44,0.11)' : 'rgba(28,26,23,0.06)';
+        bctx.beginPath();
+        const steps = 90;
+        for (let s = 0; s <= steps; s++) {
+          const a = (s / steps) * Math.PI * 2;
+          const wobble = Math.sin(a * 3 + t * 0.28 + i * 0.8) * (8 + i * 4) + Math.cos(a * 2 - t * 0.18 + i) * 6;
+          const r = baseR + i * 42 + wobble;
+          const px = cx + Math.cos(a) * r;
+          const py = cy + Math.sin(a) * r * 0.82;
+          if (s === 0) bctx.moveTo(px, py);
+          else bctx.lineTo(px, py);
+        }
+        bctx.closePath();
+        bctx.stroke();
+      }
+      bctx.restore();
+    }
+
+    function drawAboutLayer(alpha, dt) {
+      if (alpha < 0.01) return;
+      bctx.save();
+      bctx.globalAlpha = alpha;
+      nodes.forEach(n => {
+        if (!reducedMotion) {
+          n.x = (n.x + n.vx * dt + 1) % 1;
+          n.y = (n.y + n.vy * dt + 1) % 1;
+        }
+      });
+      bctx.lineWidth = 0.85;
+      for (let i = 0; i < nodes.length; i++) {
+        const ax = nodes[i].x * vw;
+        const ay = nodes[i].y * vh;
+        for (let j = i + 1; j < nodes.length; j++) {
+          const bx = nodes[j].x * vw;
+          const by = nodes[j].y * vh;
+          const dist = Math.hypot(bx - ax, by - ay);
+          if (dist < 175) {
+            bctx.strokeStyle = `rgba(43,76,63,${((1 - dist / 175) * 0.12).toFixed(3)})`;
+            bctx.beginPath();
+            bctx.moveTo(ax, ay);
+            bctx.lineTo(bx, by);
+            bctx.stroke();
+          }
+        }
+        bctx.fillStyle = i % 5 === 0 ? 'rgba(184,74,44,0.22)' : 'rgba(43,76,63,0.18)';
+        bctx.beginPath();
+        bctx.arc(ax, ay, nodes[i].r, 0, Math.PI * 2);
+        bctx.fill();
+      }
+      bctx.restore();
+    }
+
+    function drawExperienceLayer(alpha) {
+      if (alpha < 0.01) return;
+      bctx.save();
+      bctx.globalAlpha = alpha;
+      const spacing = 84;
+      const offset = (window.scrollY * 0.25) % spacing;
+      bctx.strokeStyle = 'rgba(28,26,23,0.045)';
+      bctx.lineWidth = 1;
+      for (let y = -offset; y < vh; y += spacing) {
+        bctx.beginPath();
+        bctx.moveTo(0, y);
+        bctx.lineTo(vw, y);
+        bctx.stroke();
+      }
+      const railX = vw * 0.14;
+      bctx.strokeStyle = 'rgba(184,74,44,0.12)';
+      bctx.beginPath();
+      bctx.moveTo(railX, 0);
+      bctx.lineTo(railX, vh);
+      bctx.stroke();
+      for (let y = -offset; y < vh; y += spacing) {
+        bctx.beginPath();
+        bctx.moveTo(railX - 8, y);
+        bctx.lineTo(railX + 8, y);
+        bctx.stroke();
+      }
+      bctx.restore();
+    }
+
+    function drawProjectsLayer(alpha, t) {
+      if (alpha < 0.01) return;
+      bctx.save();
+      bctx.globalAlpha = alpha;
+      const midY = vh * 0.52;
+      bctx.lineWidth = 1.15;
+      // Gentle biomedical sine wave
+      bctx.strokeStyle = 'rgba(43,76,63,0.11)';
+      bctx.beginPath();
+      for (let x = 0; x <= vw; x += 6) {
+        const y = midY + Math.sin(x * 0.008 + t * 0.55) * 34 + Math.sin(x * 0.019 - t * 0.35) * 14;
+        if (x === 0) bctx.moveTo(x, y);
+        else bctx.lineTo(x, y);
+      }
+      bctx.stroke();
+
+      // Secondary offset clipped wave
+      bctx.strokeStyle = 'rgba(184,74,44,0.1)';
+      bctx.beginPath();
+      for (let x = 0; x <= vw; x += 6) {
+        const raw = Math.sin(x * 0.01 + t * 0.42) * 58;
+        const clipped = Math.max(-28, Math.min(28, raw));
+        const y = midY + 90 + clipped;
+        if (x === 0) bctx.moveTo(x, y);
+        else bctx.lineTo(x, y);
+      }
+      bctx.stroke();
+      bctx.restore();
+    }
+
+    function drawContactLayer(alpha, t) {
+      if (alpha < 0.01) return;
+      bctx.save();
+      bctx.globalAlpha = alpha;
+      const cx = vw * 0.72;
+      const cy = vh * 0.55;
+      const maxR = Math.max(vw, vh) * 0.55;
+      bctx.lineWidth = 1;
+      for (let r = 90; r < maxR; r += 85) {
+        bctx.strokeStyle = 'rgba(28,26,23,0.055)';
+        bctx.beginPath();
+        bctx.arc(cx, cy, r + Math.sin(t * 0.4 + r * 0.01) * 4, 0, Math.PI * 2);
+        bctx.stroke();
+      }
+      bctx.strokeStyle = 'rgba(184,74,44,0.12)';
+      bctx.setLineDash([4, 6]);
+      bctx.beginPath();
+      bctx.moveTo(cx - 240, cy);
+      bctx.lineTo(cx + 240, cy);
+      bctx.moveTo(cx, cy - 240);
+      bctx.lineTo(cx, cy + 240);
+      bctx.stroke();
+      bctx.setLineDash([]);
+      bctx.restore();
+    }
+
+    let bgLast = performance.now();
+    let bgTime = 0;
+    function bgLoop(now) {
+      const dt = Math.min(0.05, (now - bgLast) / 1000);
+      bgLast = now;
+      bgTime += dt;
+
+      for (const key of Object.keys(weights)) {
+        const target = key === activeSection ? 1 : 0;
+        weights[key] += (target - weights[key]) * (reducedMotion ? 1 : 0.06);
+      }
+
+      bctx.clearRect(0, 0, vw, vh);
+      drawHomeLayer(weights.home, bgTime);
+      drawAboutLayer(weights.about, dt);
+      drawExperienceLayer(weights.experience);
+      drawProjectsLayer(weights.projects, bgTime);
+      drawContactLayer(weights.contact, bgTime);
+
+      if (!reducedMotion) requestAnimationFrame(bgLoop);
+    }
+    requestAnimationFrame(bgLoop);
   }
 })();
