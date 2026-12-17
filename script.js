@@ -242,6 +242,7 @@
 
     activeProject = key;
     if (!wasOpen) lastFocused = document.activeElement;
+    trackEvent(`/project/${key}`, `Open project: ${project.title}`);
 
     $('#panelNumber').textContent = project.num;
     $('#panelCount').textContent = `${project.num} / 04`;
@@ -399,6 +400,8 @@
     }
     menuToggle?.setAttribute('aria-label', uiText[next].menuAria);
     $('#lightboxClose')?.setAttribute('aria-label', uiText[next].closeImageAria);
+    if (typeof updateFilterUI === 'function') updateFilterUI();
+    trackEvent(`/lang/${next}`, `Language: ${next}`);
     if (overlay?.classList.contains('open')) {
       renderProject(activeProject);
     }
@@ -1397,4 +1400,75 @@
     renderBg(0);
     if (!reducedMotion) requestAnimationFrame(bgLoop);
   }
+
+  // Lightweight cookieless analytics helper (GoatCounter)
+  function trackEvent(path, title) {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({ path, title, event: true });
+    }
+  }
+
+  // Interactive skill cross-filtering (About -> Projects)
+  const skillButtons = $$('.skills .skill-btn');
+  const projectCards = $$('.project-row[data-open]');
+  const filterBar = $('#skillFilterBar');
+  const filterText = $('#skillFilterText');
+  const clearFilterBtn = $('#clearSkillFilter');
+  let activeSkill = null;
+
+  function updateFilterUI() {
+    let matches = 0;
+    projectCards.forEach(card => {
+      const key = card.dataset.open;
+      const tags = (projects[key]?.tags || []).map(t => t.toUpperCase());
+      if (!activeSkill) {
+        card.classList.remove('is-dimmed', 'is-matched');
+        matches++;
+      } else if (tags.includes(activeSkill)) {
+        card.classList.add('is-matched');
+        card.classList.remove('is-dimmed');
+        matches++;
+      } else {
+        card.classList.add('is-dimmed');
+        card.classList.remove('is-matched');
+      }
+    });
+
+    skillButtons.forEach(btn => {
+      const isAct = btn.dataset.skill === activeSkill;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', String(isAct));
+    });
+
+    if (filterBar && filterText) {
+      if (!activeSkill) {
+        filterBar.hidden = true;
+      } else {
+        filterBar.hidden = false;
+        filterText.textContent = language === 'es'
+          ? `Filtrando por ${activeSkill} · ${matches} ${matches === 1 ? 'proyecto' : 'proyectos'}`
+          : `Filtering by ${activeSkill} · ${matches} ${matches === 1 ? 'project' : 'projects'}`;
+      }
+    }
+  }
+
+  skillButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const skill = btn.dataset.skill;
+      if (activeSkill === skill) {
+        activeSkill = null;
+      } else {
+        activeSkill = skill;
+        trackEvent(`/filter/${skill.toLowerCase()}`, `Filter skill: ${skill}`);
+        $('#projects')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+      updateFilterUI();
+    });
+  });
+
+  clearFilterBtn?.addEventListener('click', () => {
+    activeSkill = null;
+    updateFilterUI();
+  });
+
 })();
