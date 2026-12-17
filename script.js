@@ -36,6 +36,11 @@
       es: {
         category: 'IMAGEN MÉDICA · NEUROINGENIERÍA',
         description: 'Análisis de imagen posoperatorio de tres pacientes con temblor esencial tratados mediante ultrasonidos focalizados guiados por resonancia magnética. El objetivo fue estudiar la evolución de las lesiones y su relación con la mejoría clínica.',
+        metrics: [
+          ['80 %', 'MEJORA MEDIA CRST A+B'],
+          ['60–92 %', 'RANGO DE MEJORÍA'],
+          ['11–34 mm³', 'VOLUMEN EN SEGUIMIENTO (ANTES 128–496 mm³)']
+        ],
         blocks: [
           {
             title: 'RESUMEN DEL PROYECTO',
@@ -56,6 +61,11 @@
       en: {
         category: 'MEDICAL IMAGING · NEUROENGINEERING',
         description: 'Post-operative imaging analysis of three essential tremor patients treated with magnetic resonance-guided focused ultrasound. The goal was to study lesion evolution and its relationship with clinical improvement.',
+        metrics: [
+          ['80%', 'MEAN CRST A+B IMPROVEMENT'],
+          ['60–92%', 'IMPROVEMENT RANGE'],
+          ['11–34 mm³', 'FOLLOW-UP VOLUME (FROM 128–496 mm³)']
+        ],
         blocks: [
           {
             title: 'PROJECT OVERVIEW',
@@ -232,7 +242,13 @@
     $('#panelTitle').textContent = project.title;
     $('#panelDescription').textContent = content.description;
 
-    let html = content.blocks.map(block =>
+    let html = '';
+    if (content.metrics?.length) {
+      html += `<div class="detail-metrics">${content.metrics.map(([value, label]) =>
+        `<div class="metric-card"><strong>${escapeHTML(value)}</strong><span>${escapeHTML(label)}</span></div>`
+      ).join('')}</div>`;
+    }
+    html += content.blocks.map(block =>
       `<section class="detail-block"><h3>${escapeHTML(block.title)}</h3><p>${escapeHTML(block.text)}</p></section>`
     ).join('');
 
@@ -309,6 +325,7 @@
   });
   $('#closePanel')?.addEventListener('click', closeProject);
   $$('[data-close]').forEach(element => element.addEventListener('click', closeProject));
+  $('#prevProject')?.addEventListener('click', () => stepProject(-1));
   $('#nextProject')?.addEventListener('click', () => stepProject(1));
 
   function stepProject(delta) {
