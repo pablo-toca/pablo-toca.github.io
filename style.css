@@ -100,10 +100,17 @@ h1 em{font-style:italic;color:var(--cyan);font-weight:500}
 .timeline-place span{color:var(--muted)}
 .timeline-desc{font-size:13px;line-height:1.65;color:var(--muted);margin:0}
 .timeline-status{color:var(--cyan)}
+.timeline-body{display:flex;align-items:flex-start;gap:14px}
+.org-logo-wrap{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:5px;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.org-logo-wrap.org-logo-dark{background:#000;border-color:#000;padding:3px}
+.org-logo{width:100%;height:100%;object-fit:contain;display:block}
 .education-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .education-grid article{border-left:1px solid var(--line);padding-left:16px;transition:border-color .25s}
 .education-grid article:hover{border-color:var(--cyan-soft)}
-.education-grid h3{margin:9px 0 4px}
+.edu-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.edu-head>span{font-family:var(--mono);letter-spacing:.08em;font-size:10.5px;color:var(--muted)}
+.edu-logo-wrap{width:38px;height:38px;padding:4px}
+.education-grid h3{margin:6px 0 4px}
 .education-grid p{font-size:12.5px;color:var(--muted);margin:0}
 
 /* Selected work — polished cards with live artworks */
