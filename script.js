@@ -146,7 +146,9 @@
             text: 'La web reúne áreas como análisis de señales biomédicas, neuroingeniería, rehabilitación y captura de movimiento, además de información sobre el equipamiento disponible en el laboratorio.'
           }
         ],
-        images: [],
+        images: [
+          ['biotech-web.jpg', 'Portada de la web del Deusto BioTech Lab.']
+        ],
         links: [['Visitar la web del laboratorio', 'https://biotech.deusto.es/']]
       },
       en: {
@@ -158,7 +160,9 @@
             text: 'The website brings together areas such as biomedical signal analysis, neuroengineering, rehabilitation and motion capture, along with details on the equipment available in the lab.'
           }
         ],
-        images: [],
+        images: [
+          ['biotech-web.jpg', 'Deusto BioTech Lab website homepage.']
+        ],
         links: [['Visit laboratory website', 'https://biotech.deusto.es/']]
       }
     },
