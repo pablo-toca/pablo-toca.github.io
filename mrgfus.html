@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talamotomía MRgFUS · Pablo Toca Gutiérrez</title>
+  <meta name="description" content="Análisis de neuroimagen de talamotomía con ultrasonidos focalizados guiados por RM. Proyecto de Pablo Toca.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">Pablo Toca</a>
+  <nav aria-label="Principal" data-en-aria="Main">
+    <a href="index.html" data-en="Home">Inicio</a>
+    <a href="projects.html" data-en="Projects">Proyectos</a>
+    <a href="index.html#experiencia" data-en="Experience">Experiencia</a>
+    <a href="index.html#contacto" data-en="Contact">Contacto</a>
+    <button type="button" id="lang" class="lang" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main class="detail">
+  <a class="back" href="projects.html" data-en="← Back to projects">← Volver a proyectos</a>
+  <h1>Talamotomía con ultrasonidos guiados por resonancia (MRgFUS)</h1>
+  <p class="lead" data-en="Neuroimaging analysis of lesions after a non-invasive thalamotomy, to see whether they relate to tremor improvement.">Análisis de neuroimagen de lesiones tras una talamotomía no invasiva, para ver si se relacionan con la mejoría del temblor.</p>
+  <p class="actions"></p>
+
+  <section>
+    <h2 data-en="Context">Contexto</h2>
+    <p data-en="Project for the Biomechanics and Neural Control of Movement course (3rd year, University of Deusto). Essential tremor is the most common movement disorder, and a share of cases do not respond to medication. MRgFUS thalamotomy is a non-invasive alternative: it focuses ultrasound through the skull to ablate the VIM nucleus of the thalamus, guided by magnetic resonance imaging. Our job was to support clinicians with the post-operative image analysis.">Proyecto de la asignatura Biomecánica y Control Neural del Movimiento (3.º, Universidad de Deusto). El temblor esencial es el trastorno del movimiento más común y una parte de los casos no responde a la medicación. La talamotomía MRgFUS es una alternativa no invasiva: focaliza ultrasonidos a través del cráneo para ablacionar el núcleo VIM del tálamo, guiada por resonancia magnética. Nuestro trabajo fue apoyar a los clínicos con el análisis de imagen posoperatoria.</p>
+  </section>
+  <section>
+    <h2 data-en="Goal">Objetivo</h2>
+    <p data-en="To find out whether lesion characteristics, its volume and its position, are related to the patient clinical improvement. We analysed it in three patients with essential tremor.">Averiguar si las características de la lesión, su volumen y su posición, se relacionan con la mejoría clínica del paciente. Lo analizamos en tres pacientes con temblor esencial.</p>
+  </section>
+  <section>
+    <h2 data-en="What we did">Qué hicimos</h2>
+    <ul><li data-en="Review and selection of the T1 and T2 images with OpenMyScan and MRIcron.">Revisión y selección de las imágenes T1 y T2 con OpenMyScan y MRIcron.</li><li data-en="AC-PC alignment, normalisation to MNI space with SPM12 and co-registration of the T2 images.">Alineación AC-PC, normalización al espacio MNI con SPM12 y corregistro de las imágenes T2.</li><li data-en="Manual lesion segmentation in ITK-SNAP and volume analysis.">Segmentación manual de la lesión en ITK-SNAP y análisis de su volumen.</li><li data-en="Overlap of the lesion with the VIM, using the Morel and DISTAL atlases, and with the ND-DRTT tract.">Solapamiento de la lesión con el VIM, usando los atlas Morel y DISTAL, y con el tracto ND-DRTT.</li><li data-en="Calculation of clinical improvement from tremor scales and comparison with the imaging measurements.">Cálculo de la mejoría clínica a partir de las escalas de temblor y comparación con las medidas de imagen.</li></ul>
+  </section>
+  <section>
+    <h2 data-en="Results">Resultados</h2>
+    <p data-en="In all three patients, tremor on the treated side improved by 80 percent on average, and adverse events were mild and transient. The lesions shrank a lot between treatment day and follow-up. The patient with the highest share of lesion inside the VIM also improved the most, which suggests that targeting accuracy may matter. However, lesion size and position could not be separated, and with three patients no firm conclusions can be drawn.">En los tres pacientes, el temblor del lado tratado mejoró de media un 80 % y los efectos adversos fueron leves y transitorios. Las lesiones se redujeron mucho entre el día del tratamiento y el seguimiento. El paciente con mayor porcentaje de lesión dentro del VIM fue también el que más mejoró, lo que sugiere que la precisión en el objetivo puede influir. Sin embargo, tamaño y posición de la lesión no se pudieron separar, y con tres pacientes no se pueden sacar conclusiones firmes.</p>
+  </section>
+  <section>
+    <h2 data-en="Key takeaways">Qué aprendí</h2>
+    <p data-en="A complete neuroimaging workflow, from raw images to comparison with clinical data. And to be careful with results: the sample was very small, the segmentation was manual and the overlap changed depending on the atlas.">Un flujo completo de neuroimagen, desde las imágenes en bruto hasta la comparación con datos clínicos. También a ser prudente con los resultados: la muestra era muy pequeña, la segmentación fue manual y el solapamiento cambiaba según el atlas.</p>
+  </section>
+  <section>
+    <h2 data-en="Tech stack">Tecnologías</h2>
+    <ul class="tags" aria-label="Tecnologías" data-en-aria="Technologies"><li>MATLAB</li><li>SPM12</li><li>ITK-SNAP</li><li>MRIcron</li><li>OpenMyScan</li></ul>
+  </section>
+</main>
+
+<footer>© 2026 Pablo Toca Gutiérrez · Bilbao</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
