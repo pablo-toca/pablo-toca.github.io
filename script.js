@@ -84,7 +84,11 @@
         blocks: [
           {
             title: 'CÓMO FUNCIONA',
-            text: 'El sistema utiliza MediaPipe para detectar landmarks faciales e iris, estima la dirección de la mirada y aplica filtrado para reducir el movimiento involuntario. También incorpora calibración, detección de postura y un sistema de atracción del cursor hacia botones y enlaces.'
+            text: 'Captura vídeo a 1280×720 @ 30 fps y usa MediaPipe Face Landmarker (478 landmarks + blendshapes) para extraer gaze, pose de la cabeza, nariz y un recorte ocular de 40×20. El mapeo a pantalla combina un modelo geométrico (quadratic ridge) con apariencia del ojo (PCA), corrección de escala/offset y postura, filtro One Euro + fijación para estabilizar el cursor y un sistema de imán (UI Automation) hacia el botón más cercano.'
+          },
+          {
+            title: 'CALIBRACIÓN Y PRIVACIDAD',
+            text: 'Incluye atajos de teclado para calibración completa (C, 55 s), recentrado rápido (R, 2 s), reanclaje de 5 puntos (V, 10 s) y test de precisión de 9 puntos (T). Todo se procesa en memoria: no se guardan ni envían imágenes.'
           },
           {
             title: 'RENDIMIENTO ACTUAL',
@@ -102,7 +106,11 @@
         blocks: [
           {
             title: 'HOW IT WORKS',
-            text: 'The system uses MediaPipe to detect facial and iris landmarks, estimates gaze direction, and applies filtering to reduce involuntary jitter. It also includes calibration, head-pose detection, and cursor snapping toward buttons and links.'
+            text: 'Captures video at 1280×720 @ 30 fps and runs MediaPipe Face Landmarker (478 landmarks + blendshapes) to extract gaze, head pose, nose, and a 40×20 eye crop. Screen mapping combines a geometric model (quadratic ridge) with eye appearance (PCA), scale/offset and posture compensation, One Euro + fixation filtering to steady the cursor, and UI Automation snapping to the nearest button.'
+          },
+          {
+            title: 'CALIBRATION & PRIVACY',
+            text: 'Includes keyboard shortcuts for full calibration (C, 55 s), quick recenter (R, 2 s), 5-point quick re-anchor (V, 10 s), and a 9-point accuracy test (T). Everything is processed in memory: no images are saved or sent.'
           },
           {
             title: 'CURRENT PERFORMANCE',
@@ -166,8 +174,8 @@
           ['pedal-placa.jpg', 'Circuito montado sobre placa perforada.']
         ],
         videos: [
-          ['pedal-video-4914.mp4', 'Prueba del circuito en protoboard.', 'pedal-video-4914-poster.jpg'],
-          ['pedal-video-4915.mp4', 'Otra prueba del circuito.', 'pedal-video-4915-poster.jpg']
+          ['pedal-video-4914.mp4', 'Prueba del circuito en protoboard (sin audio).', 'pedal-video-4914-poster.jpg'],
+          ['pedal-video-4915.mp4', 'Otra prueba del circuito (sin audio).', 'pedal-video-4915-poster.jpg']
         ],
         links: [['Leer memoria del proyecto (PDF)', 'memoria-pedal-distorsion.pdf']]
       },
@@ -189,8 +197,8 @@
           ['pedal-placa.jpg', 'Circuit assembled on a perfboard.']
         ],
         videos: [
-          ['pedal-video-4914.mp4', 'Circuit test on the breadboard.', 'pedal-video-4914-poster.jpg'],
-          ['pedal-video-4915.mp4', 'Additional circuit test.', 'pedal-video-4915-poster.jpg']
+          ['pedal-video-4914.mp4', 'Circuit test on the breadboard (no audio).', 'pedal-video-4914-poster.jpg'],
+          ['pedal-video-4915.mp4', 'Additional circuit test (no audio).', 'pedal-video-4915-poster.jpg']
         ],
         links: [['Read project report (PDF)', 'memoria-pedal-distorsion.pdf']]
       }
@@ -273,6 +281,9 @@
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('locked');
     if (panelScroll) panelScroll.scrollTop = 0;
+    if (window.location.hash !== `#${key}`) {
+      history.replaceState(null, '', `#${key}`);
+    }
     if (!wasOpen) $('#closePanel')?.focus();
   }
 
@@ -282,6 +293,9 @@
     overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('locked');
     panelContent?.querySelectorAll('video').forEach(video => video.pause());
+    if (projects[window.location.hash.slice(1)]) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 
@@ -295,19 +309,36 @@
   });
   $('#closePanel')?.addEventListener('click', closeProject);
   $$('[data-close]').forEach(element => element.addEventListener('click', closeProject));
-  $('#nextProject')?.addEventListener('click', () => {
+  $('#nextProject')?.addEventListener('click', () => stepProject(1));
+
+  function stepProject(delta) {
     const keys = Object.keys(projects);
     const index = keys.indexOf(activeProject);
-    renderProject(keys[(index + 1) % keys.length]);
-  });
+    renderProject(keys[(index + delta + keys.length) % keys.length]);
+  }
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       closeProject();
       closeLightbox();
       closeMenu();
+    } else if (overlay?.classList.contains('open') && !lightbox?.classList.contains('open')) {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepProject(1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepProject(-1);
+      }
     }
   });
+
+  function openProjectFromHash() {
+    const key = window.location.hash.slice(1);
+    if (projects[key]) renderProject(key);
+  }
+  window.addEventListener('hashchange', openProjectFromHash);
+  openProjectFromHash();
 
   // Mobile navigation
   const menuToggle = $('#menuToggle');
@@ -728,14 +759,23 @@
       }
     }
 
+    let faceVisible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        faceVisible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.01 }).observe(container);
+    }
     let lastTime = performance.now();
     function loop(now) {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
-      drawFrame(dt);
+      if (faceVisible && !document.hidden && !overlay?.classList.contains('open')) {
+        drawFrame(dt);
+      }
       if (!reducedMotion) requestAnimationFrame(loop);
     }
-    requestAnimationFrame(loop);
+    drawFrame(0);
+    if (!reducedMotion) requestAnimationFrame(loop);
   }
 
   // 3D Procedural Brain & VIM Stereotactic Target animation (MRgFUS card)
@@ -1013,14 +1053,23 @@
       }
     }
 
+    let brainVisible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        brainVisible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.01 }).observe(container);
+    }
     let bLast = performance.now();
     function brainLoop(now) {
       const dt = Math.min(0.05, (now - bLast) / 1000);
       bLast = now;
-      drawBrain(dt);
+      if (brainVisible && !document.hidden && !overlay?.classList.contains('open')) {
+        drawBrain(dt);
+      }
       if (!reducedMotion) requestAnimationFrame(brainLoop);
     }
-    requestAnimationFrame(brainLoop);
+    drawBrain(0);
+    if (!reducedMotion) requestAnimationFrame(brainLoop);
   }
 
   // Copy email button
@@ -1259,25 +1308,28 @@
 
     let bgLast = performance.now();
     let bgTime = 0;
-    function bgLoop(now) {
-      const dt = Math.min(0.05, (now - bgLast) / 1000);
-      bgLast = now;
+    function renderBg(dt) {
       bgTime += dt;
-
       for (const key of Object.keys(weights)) {
         const target = key === activeSection ? 1 : 0;
         weights[key] += (target - weights[key]) * (reducedMotion ? 1 : 0.06);
       }
-
       bctx.clearRect(0, 0, vw, vh);
       drawHomeLayer(weights.home, bgTime);
       drawAboutLayer(weights.about, dt);
       drawExperienceLayer(weights.experience);
       drawProjectsLayer(weights.projects, bgTime);
       drawContactLayer(weights.contact, bgTime);
-
+    }
+    function bgLoop(now) {
+      const dt = Math.min(0.05, (now - bgLast) / 1000);
+      bgLast = now;
+      if (!document.hidden && !overlay?.classList.contains('open')) {
+        renderBg(dt);
+      }
       if (!reducedMotion) requestAnimationFrame(bgLoop);
     }
-    requestAnimationFrame(bgLoop);
+    renderBg(0);
+    if (!reducedMotion) requestAnimationFrame(bgLoop);
   }
 })();
