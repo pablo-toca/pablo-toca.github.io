@@ -220,7 +220,10 @@
   const panelScroll = $('.panel-scroll');
   let activeProject = 'mrgfus';
   let lastFocused = null;
-  let language = 'es';
+  const LANG_KEY = 'pt-portfolio-lang';
+  let savedLang = null;
+  try { savedLang = localStorage.getItem(LANG_KEY); } catch {}
+  let language = savedLang === 'en' ? 'en' : 'es';
 
   const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -339,6 +342,14 @@
       closeProject();
       closeLightbox();
       closeMenu();
+    } else if (lightbox?.classList.contains('open') && lightboxImages.length > 1) {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showLightboxAt(lightboxIndex + 1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showLightboxAt(lightboxIndex - 1);
+      }
     } else if (overlay?.classList.contains('open') && !lightbox?.classList.contains('open')) {
       if (event.key === 'ArrowRight') {
         event.preventDefault();
@@ -373,6 +384,7 @@
   const languageButton = $('#language');
   function setLanguage(next) {
     language = next;
+    try { localStorage.setItem(LANG_KEY, next); } catch {}
     document.documentElement.lang = next;
     $$('[data-es][data-en]').forEach(element => {
       element.innerHTML = element.dataset[next];
@@ -388,16 +400,37 @@
     }
   }
   languageButton?.addEventListener('click', () => setLanguage(language === 'es' ? 'en' : 'es'));
+  if (language === 'en') setLanguage('en');
 
-  // Project image lightbox
+  // Project image lightbox with caption & prev/next navigation
   const lightbox = $('#lightbox');
   const lightboxImage = $('#lightboxImage');
+  const lightboxCaption = $('#lightboxCaption');
+  const lightboxPrev = $('#lightboxPrev');
+  const lightboxNext = $('#lightboxNext');
   let lastLightboxTrigger = null;
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+
+  function showLightboxAt(index) {
+    if (!lightboxImages.length || !lightboxImage) return;
+    lightboxIndex = (index + lightboxImages.length) % lightboxImages.length;
+    const img = lightboxImages[lightboxIndex];
+    const fig = img.closest('figure');
+    const caption = fig?.querySelector('figcaption')?.textContent || img.alt || '';
+    lightboxImage.src = img.src;
+    lightboxImage.alt = img.alt;
+    if (lightboxCaption) lightboxCaption.textContent = caption;
+    const single = lightboxImages.length <= 1;
+    lightboxPrev?.classList.toggle('hidden', single);
+    lightboxNext?.classList.toggle('hidden', single);
+  }
   function openLightbox(image) {
     if (!image || !lightbox || !lightboxImage) return;
     lastLightboxTrigger = image;
-    lightboxImage.src = image.src;
-    lightboxImage.alt = image.alt;
+    lightboxImages = $$('.detail-gallery img', panelContent);
+    const startIdx = Math.max(0, lightboxImages.indexOf(image));
+    showLightboxAt(startIdx);
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     $('#lightboxClose')?.focus();
@@ -410,6 +443,8 @@
       lightboxImage.src = '';
       lightboxImage.alt = '';
     }
+    if (lightboxCaption) lightboxCaption.textContent = '';
+    lightboxImages = [];
     if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
       lastLightboxTrigger.focus();
       lastLightboxTrigger = null;
@@ -427,6 +462,8 @@
       openLightbox(image);
     }
   });
+  lightboxPrev?.addEventListener('click', () => showLightboxAt(lightboxIndex - 1));
+  lightboxNext?.addEventListener('click', () => showLightboxAt(lightboxIndex + 1));
   $('#lightboxClose')?.addEventListener('click', closeLightbox);
   lightbox?.addEventListener('click', event => {
     if (event.target === lightbox) closeLightbox();
@@ -1157,6 +1194,12 @@
     resizeBg();
     window.addEventListener('resize', resizeBg);
 
+    const navLinks = $$('.main-nav a');
+    function updateActiveNav(current) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+      });
+    }
     function detectSection() {
       const probe = window.scrollY + vh * 0.42;
       let current = 'home';
@@ -1164,6 +1207,7 @@
         if (sec.offsetTop <= probe) current = sec.id;
       }
       activeSection = current;
+      updateActiveNav(current);
     }
     window.addEventListener('scroll', detectSection, { passive: true });
     detectSection();
