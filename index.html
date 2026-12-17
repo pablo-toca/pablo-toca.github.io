@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Pablo Toca — Biomedical Engineering, research, computer vision and technology projects.">
-  <meta name="theme-color" content="#0b0e13">
+  <meta name="theme-color" content="#090e14">
   <title>Pablo Toca — Biomedical Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
@@ -11,6 +11,7 @@
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Pablo Toca home"><span class="brand-mark">PT<span></span></span><span class="brand-name">PABLO TOCA<small data-es="INGENIERÍA BIOMÉDICA" data-en="BIOMEDICAL ENGINEERING">INGENIERÍA BIOMÉDICA</small></span></a>
     <nav class="main-nav" aria-label="Main navigation">
@@ -39,7 +40,7 @@
       <div class="hero-bottomline"><span data-es="DESLIZA PARA EXPLORAR &lt;b&gt;↓&lt;/b&gt;" data-en="SCROLL TO EXPLORE &lt;b&gt;↓&lt;/b&gt;">DESLIZA PARA EXPLORAR <b>↓</b></span><span data-es="BIOMEDICINA / COMPUTACIÓN / DISEÑO" data-en="BIOMEDICAL / COMPUTING / DESIGN">BIOMEDICINA / COMPUTACIÓN / DISEÑO</span></div>
     </section>
 
-    <section class="about-section page-width" id="about">
+    <section class="about-section page-width reveal" id="about">
       <div class="about-index" data-es="01 / SOBRE MÍ" data-en="01 / ABOUT">01 / SOBRE MÍ</div>
       <div class="about-content">
         <div class="about-heading">
@@ -54,7 +55,7 @@
       </div>
     </section>
 
-    <section class="experience-section page-width" id="experience">
+    <section class="experience-section page-width reveal" id="experience">
       <div class="section-top">
         <div>
           <div class="section-kicker" data-es="02 / EXPERIENCIA Y FORMACIÓN" data-en="02 / EXPERIENCE &amp; EDUCATION">02 / EXPERIENCIA Y FORMACIÓN</div>
@@ -94,7 +95,7 @@
       </div>
     </section>
 
-    <section class="projects-section page-width" id="projects">
+    <section class="projects-section page-width reveal" id="projects">
       <div class="section-top">
         <div>
           <div class="section-kicker" data-es="03 / TRABAJO SELECCIONADO" data-en="03 / SELECTED WORK">03 / TRABAJO SELECCIONADO</div>
@@ -111,9 +112,20 @@
             <p data-es="Análisis de lesiones cerebrales y su relación con la mejora clínica en pacientes con temblor esencial." data-en="Brain lesion analysis and its relationship with clinical improvement in essential tremor patients.">Análisis de lesiones cerebrales y su relación con la mejora clínica en pacientes con temblor esencial.</p>
             <div class="tag-list"><span>MATLAB</span><span>SPM12</span><span>ITK-SNAP</span></div>
           </div>
-          <div class="project-art art-mri"><div class="mri-cross">＋</div><div class="mri-rings"></div><div class="mri-label">MNI SPACE / VIM</div><div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div></div>
+          <div class="project-art art-mri">
+            <div class="mri-grid"></div>
+            <div class="mri-sweep"></div>
+            <div class="mri-rings"></div>
+            <div class="mri-target"></div>
+            <div class="mri-axis mri-axis-h"></div>
+            <div class="mri-axis mri-axis-v"></div>
+            <div class="mri-cross">＋</div>
+            <div class="mri-label">MNI SPACE / VIM</div>
+            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
+          </div>
           <span class="row-arrow">↗</span>
         </button>
+
         <button class="project-row" type="button" data-open="eye">
           <div class="project-number">02 <span> / 04</span></div>
           <div class="project-main">
@@ -122,9 +134,14 @@
             <p data-es="Control del ordenador mediante mirada, gestos y una webcam convencional." data-en="Hands-free computer control using gaze, gestures and a standard webcam.">Control del ordenador mediante mirada, gestos y una webcam convencional.</p>
             <div class="tag-list"><span>PYTHON</span><span>MEDIAPIPE</span><span>OPENCV</span></div>
           </div>
-          <div class="project-art art-eye"><div class="eye-demo"><svg viewBox="0 0 360 230" role="img" aria-label="Interactive facial landmark map"><g class="mesh-lines" id="cardMeshLines"></g><g class="mesh-dots" id="cardMeshDots"></g><g class="eye-pupils"><ellipse cx="135" cy="105" rx="24" ry="13"/><ellipse cx="225" cy="105" rx="24" ry="13"/><circle id="pupilLeft" cx="135" cy="105" r="6"/><circle id="pupilRight" cx="225" cy="105" r="6"/></g></svg></div><span class="art-caption" data-es="MUEVE EL CURSOR" data-en="MOVE YOUR CURSOR">MUEVE EL CURSOR</span></div>
+          <div class="project-art art-eye" id="eyeArt">
+            <canvas id="faceTrackerCanvas" aria-label="Interactive MediaPipe-style face and iris tracking simulation"></canvas>
+            <span class="art-corner-hud" id="gazeHud">IRIS 0.00, 0.00</span>
+            <span class="art-caption" data-es="MUEVE EL CURSOR · CLIC PARPADEO" data-en="MOVE CURSOR · CLICK BLINK">MUEVE EL CURSOR · CLIC PARPADEO</span>
+          </div>
           <span class="row-arrow">↗</span>
         </button>
+
         <button class="project-row" type="button" data-open="biotech">
           <div class="project-number">03 <span> / 04</span></div>
           <div class="project-main">
@@ -133,9 +150,16 @@
             <p data-es="Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto." data-en="Design and development of the University of Deusto biotechnology lab website.">Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto.</p>
             <div class="tag-list"><span>WORDPRESS</span><span data-es="DISEÑO WEB" data-en="WEB DESIGN">DISEÑO WEB</span></div>
           </div>
-          <div class="project-art art-lab"><div class="lab-grid"></div><div class="lab-orbit orbit-a"></div><div class="lab-orbit orbit-b"></div><div class="lab-core">BIO<br><small>TECH</small></div><span class="art-caption" data-es="INVESTIGACIÓN / LAB" data-en="RESEARCH / LAB">INVESTIGACIÓN / LAB</span></div>
+          <div class="project-art art-lab">
+            <div class="lab-grid"></div>
+            <div class="lab-orbit orbit-a"><span class="orbit-node"></span></div>
+            <div class="lab-orbit orbit-b"><span class="orbit-node node-alt"></span></div>
+            <div class="lab-core">BIO<br><small>TECH</small></div>
+            <span class="art-caption" data-es="INVESTIGACIÓN / LAB" data-en="RESEARCH / LAB">INVESTIGACIÓN / LAB</span>
+          </div>
           <span class="row-arrow">↗</span>
         </button>
+
         <button class="project-row" type="button" data-open="pedal">
           <div class="project-number">04 <span> / 04</span></div>
           <div class="project-main">
@@ -144,14 +168,23 @@
             <p data-es="Diseño, simulación y montaje de un circuito analógico de distorsión para guitarra." data-en="Design, simulation and prototyping of an analog guitar distortion circuit.">Diseño, simulación y montaje de un circuito analógico de distorsión para guitarra.</p>
             <div class="tag-list"><span>PSPICE</span><span>LM358</span><span>JFET</span></div>
           </div>
-          <div class="project-art art-signal"><svg viewBox="0 0 420 180" preserveAspectRatio="none"><path class="signal-a" d="M0 90 H35 Q45 90 50 42 T65 42 T80 90 H120 Q130 90 135 28 T150 28 T165 90 H205 Q215 90 220 50 T235 50 T250 90 H290 Q300 90 305 20 T320 20 T335 90 H420"/><path class="signal-b" d="M0 90 H35 V32 H80 V90 H120 V32 H165 V90 H205 V32 H250 V90 H290 V32 H335 V90 H420"/></svg><span class="art-caption" data-es="ENTRADA → SALIDA" data-en="INPUT → OUTPUT">ENTRADA → SALIDA</span></div>
+          <div class="project-art art-signal">
+            <div class="scope-grid"></div>
+            <svg viewBox="0 0 420 180" preserveAspectRatio="none" aria-hidden="true">
+              <line class="scope-zero" x1="0" y1="90" x2="420" y2="90"/>
+              <path class="signal-a" d="M0 90 Q18 16 36 90 T72 90 T108 90 T144 90 T180 90 T216 90 T252 90 T288 90 T324 90 T360 90 T396 90 T420 90"/>
+              <path class="signal-b" d="M0 90 L8 42 H28 L36 90 L44 138 H64 L72 90 L80 42 H100 L108 90 L116 138 H136 L144 90 L152 42 H172 L180 90 L188 138 H208 L216 90 L224 42 H244 L252 90 L260 138 H280 L288 90 L296 42 H316 L324 90 L332 138 H352 L360 90 L368 42 H388 L396 90 L404 138 H420"/>
+            </svg>
+            <div class="scope-legend"><span class="leg-in">IN</span><span class="leg-out">CLIP</span></div>
+            <span class="art-caption" data-es="ENTRADA → SALIDA" data-en="INPUT → OUTPUT">ENTRADA → SALIDA</span>
+          </div>
           <span class="row-arrow">↗</span>
         </button>
       </div>
       <div class="projects-foot"><span data-es="CUATRO PROYECTOS / ENFOQUE MULTIDISCIPLINAR" data-en="FOUR PROJECTS / MULTIDISCIPLINARY APPROACH">CUATRO PROYECTOS / ENFOQUE MULTIDISCIPLINAR</span><span data-es="SELECCIONA UN PROYECTO PARA EXPLORAR &lt;b&gt;↗&lt;/b&gt;" data-en="SELECT A PROJECT TO EXPLORE &lt;b&gt;↗&lt;/b&gt;">SELECCIONA UN PROYECTO PARA EXPLORAR <b>↗</b></span></div>
     </section>
 
-    <section class="contact-section page-width" id="contact">
+    <section class="contact-section page-width reveal" id="contact">
       <div class="contact-top"><span class="section-kicker" data-es="04 / CONTACTO" data-en="04 / CONTACT">04 / CONTACTO</span><span class="contact-coordinate">43°15' N — 2°56' W</span></div>
       <h2 data-es="¿Hablamos de <em>tecnología?</em>" data-en="Let's talk <em>technology.</em>">¿Hablamos de <em>tecnología?</em></h2>
       <div class="contact-bottom">
