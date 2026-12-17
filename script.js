@@ -91,9 +91,10 @@
             text: 'Con una webcam convencional y buena iluminación, el error medio observado es de aproximadamente 100 px, frente a unos 30 px en dispositivos dedicados. El objetivo actual es reducir el ruido sin depender de cámaras infrarrojas.'
           }
         ],
-        images: [],
-        links: [['Repositorio en GitHub', 'https://github.com/pablo-toca/Eye-Tracker']],
-        note: 'Las capturas y vídeos de demostración del Eye Tracker todavía no están incluidos en los archivos actuales del portfolio.'
+        images: [
+          ['architecture.png', 'Arquitectura del sistema Eye Tracker: desde la webcam hasta el control del cursor y la calibración.']
+        ],
+        links: [['Repositorio en GitHub', 'https://github.com/pablo-toca/Eye-Tracker']]
       },
       en: {
         category: 'COMPUTER VISION · ACCESSIBILITY',
@@ -108,9 +109,10 @@
             text: 'With a standard webcam and good lighting, the observed average error is around 100 px, compared to roughly 30 px on dedicated hardware. The current goal is to cut down noise without relying on infrared cameras.'
           }
         ],
-        images: [],
-        links: [['GitHub repository', 'https://github.com/pablo-toca/Eye-Tracker']],
-        note: 'Screenshots and demo videos for the Eye Tracker are not yet included in the current portfolio files.'
+        images: [
+          ['architecture.png', 'Eye Tracker system architecture: from webcam capture to cursor control and calibration.']
+        ],
+        links: [['GitHub repository', 'https://github.com/pablo-toca/Eye-Tracker']]
       }
     },
     biotech: {
@@ -236,7 +238,7 @@
     if (content.videos?.length) {
       html += `<section class="detail-block"><h3>${escapeHTML(labels.videosHeading)}</h3><div class="detail-gallery">${
         content.videos.map(([src, caption, poster]) =>
-          `<figure><video controls playsinline preload="metadata" poster="${escapeHTML(poster)}"><source src="${escapeHTML(src)}" type="video/mp4"></video><figcaption>${escapeHTML(caption)}</figcaption></figure>`
+          `<figure><video controls muted playsinline preload="metadata" poster="${escapeHTML(poster)}"><source src="${escapeHTML(src)}" type="video/mp4"></video><figcaption>${escapeHTML(caption)}</figcaption></figure>`
         ).join('')
       }</div></section>`;
     }
@@ -257,6 +259,16 @@
     }
 
     panelContent.innerHTML = html;
+    panelContent.querySelectorAll('video').forEach(video => {
+      video.muted = true;
+      video.volume = 0;
+      video.addEventListener('volumechange', () => {
+        if (!video.muted || video.volume !== 0) {
+          video.muted = true;
+          video.volume = 0;
+        }
+      });
+    });
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('locked');
