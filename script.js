@@ -216,6 +216,61 @@
         ],
         links: [['Read project report (PDF)', 'memoria-pedal-distorsion.pdf']]
       }
+    },
+    jarvis: {
+      num: '05',
+      title: 'J.A.R.V.I.S. Assistant',
+      tags: ['PYTHON', 'OLLAMA', 'TELEGRAM', 'GEMINI', 'PYTEST'],
+      es: {
+        category: 'ASISTENTE DE VOZ · IA LOCAL',
+        description: 'Asistente personal en Python con personalidad dinámica, ojos animados reactivos, modo estudio (repaso espaciado SM-2), monitor de concentración, control del PC, mando remoto por Telegram e IA local con Ollama (gemma3:4b).',
+        blocks: [
+          {
+            title: 'ARQUITECTURA Y FUNCIONES',
+            text: 'Diseño modular que combina reconocimiento y síntesis de voz, indexación de aplicaciones y apuntes locales (búsqueda semántica), integración con correo y calendario, y un sistema de plugins seguros. El seguimiento ocular se mantiene en un repositorio independiente.'
+          },
+          {
+            title: 'MODO ESTUDIO Y PRIVACIDAD',
+            text: 'Incluye gestión de exámenes y fechas en lenguaje natural, planificación por bloques (Pomodoro), quizzes automáticos, algoritmo SM-2 y pruebas unitarias con pytest. Puede ejecutarse con IA local en Ollama sin depender de internet ni cuotas.'
+          }
+        ],
+        images: [
+          ['img/jarvis-neutral.png', 'Expresión neutral / escuchando con el arranque completo del sistema e IA local activa.'],
+          ['img/jarvis-feliz.png', 'Expresión feliz / atento en modo escucha.']
+        ],
+        videos: [
+          ['videos/jarvis-demo.mp4', 'Demo interactuando por voz y botones con J.A.R.V.I.S. (con audio).', 'img/jarvis-neutral.png', true]
+        ],
+        links: [
+          ['Repositorio en GitHub', 'https://github.com/pablo-toca/jarvis-assistant'],
+          ['Proyecto relacionado: Eye Tracker', 'https://github.com/pablo-toca/Eye-Tracker']
+        ]
+      },
+      en: {
+        category: 'VOICE ASSISTANT · LOCAL AI',
+        description: 'Personal Python assistant with dynamic personality, reactive animated eyes, study modes (SM-2 spaced repetition), focus monitoring, PC control, Telegram remote access, and local AI powered by Ollama (gemma3:4b).',
+        blocks: [
+          {
+            title: 'ARCHITECTURE & FEATURES',
+            text: 'Modular design combining speech recognition and TTS, local app and notes indexing (semantic search), email and calendar integration, and a safe plugin system. The eye-tracking module is maintained in a separate repository.'
+          },
+          {
+            title: 'STUDY MODE & PRIVACY',
+            text: 'Includes natural-language exam and deadline tracking, Pomodoro block planning, automated quizzes, SM-2 spaced repetition, and pytest unit tests. Runs locally with Ollama without relying on internet access or API quotas.'
+          }
+        ],
+        images: [
+          ['img/jarvis-neutral.png', 'Neutral / listening expression showing full system startup and active local AI.'],
+          ['img/jarvis-feliz.png', 'Happy / attentive expression in listening mode.']
+        ],
+        videos: [
+          ['videos/jarvis-demo.mp4', 'Live demo interacting with J.A.R.V.I.S. via voice and quick actions (with audio).', 'img/jarvis-neutral.png', true]
+        ],
+        links: [
+          ['GitHub repository', 'https://github.com/pablo-toca/jarvis-assistant'],
+          ['Related project: Eye Tracker', 'https://github.com/pablo-toca/Eye-Tracker']
+        ]
+      }
     }
   };
 
@@ -245,7 +300,8 @@
     trackEvent(`/project/${key}`, `Open project: ${project.title}`);
 
     $('#panelNumber').textContent = project.num;
-    $('#panelCount').textContent = `${project.num} / 04`;
+    const total = String(Object.keys(projects).length).padStart(2, '0');
+    $('#panelCount').textContent = `${project.num} / ${total}`;
     $('#panelCategory').textContent = content.category;
     $('#panelTitle').textContent = project.title;
     $('#panelDescription').textContent = content.description;
@@ -269,8 +325,8 @@
     }
     if (content.videos?.length) {
       html += `<section class="detail-block"><h3>${escapeHTML(labels.videosHeading)}</h3><div class="detail-gallery">${
-        content.videos.map(([src, caption, poster]) =>
-          `<figure><video controls muted playsinline preload="metadata" poster="${escapeHTML(poster)}"><source src="${escapeHTML(src)}" type="video/mp4"></video><figcaption>${escapeHTML(caption)}</figcaption></figure>`
+        content.videos.map(([src, caption, poster, withAudio = false]) =>
+          `<figure><video controls ${withAudio ? '' : 'muted '}playsinline preload="metadata" poster="${escapeHTML(poster)}" data-audio="${withAudio}"><source src="${escapeHTML(src)}" type="video/mp4"></video><figcaption>${escapeHTML(caption)}</figcaption></figure>`
         ).join('')
       }</div></section>`;
     }
@@ -292,6 +348,7 @@
 
     panelContent.innerHTML = html;
     panelContent.querySelectorAll('video').forEach(video => {
+      if (video.dataset.audio === 'true') return;
       video.muted = true;
       video.volume = 0;
       video.addEventListener('volumechange', () => {
