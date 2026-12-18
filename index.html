@@ -222,8 +222,12 @@
             <p data-es="Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto." data-en="Design and development of the University of Deusto biotechnology laboratory website.">Diseño y desarrollo de la web del laboratorio de biotecnología de la Universidad de Deusto.</p>
             <div class="tag-list"><span>WORDPRESS</span><span>WEB DESIGN</span></div>
           </div>
-          <div class="project-art art-web">
-            <img src="biotech-web.jpg" alt="Deusto BioTech Lab" loading="lazy">
+          <div class="project-art art-lab">
+            <div class="lab-grid"></div>
+            <div class="lab-orbit orbit-a"><span class="orbit-node"></span></div>
+            <div class="lab-orbit orbit-b"><span class="orbit-node node-alt"></span></div>
+            <div class="lab-core">B<br><small>LAB</small></div>
+            <div class="art-caption" data-es="DEUSTO BIOTECH" data-en="DEUSTO BIOTECH">DEUSTO BIOTECH</div>
             <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
@@ -237,8 +241,15 @@
             <p data-es="Diseño, simulación en PSpice y validación en protoboard de un pedal de distorsión analógico para guitarra eléctrica." data-en="Design, PSpice simulation and breadboard validation of an analog distortion pedal for electric guitar.">Diseño, simulación en PSpice y validación en protoboard de un pedal de distorsión analógico para guitarra eléctrica.</p>
             <div class="tag-list"><span>PSPICE</span><span>LM358</span><span>JFET</span></div>
           </div>
-          <div class="project-art art-pedal">
-            <img src="pedal-osciloscopio.jpg" alt="Guitar Distortion Pedal" loading="lazy">
+          <div class="project-art art-signal">
+            <div class="scope-grid"></div>
+            <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+              <line class="scope-zero" x1="0" y1="50" x2="300" y2="50" />
+              <path class="signal-a" d="M0,50 C25,5 50,5 75,50 C100,95 125,95 150,50 C175,5 200,5 225,50 C250,95 275,95 300,50" />
+              <path class="signal-b" d="M0,50 L10,22 L65,22 L75,50 L85,78 L140,78 L150,50 L160,22 L215,22 L225,50 L235,78 L290,78 L300,50" />
+            </svg>
+            <div class="scope-legend"><span class="leg-in">IN</span><span class="leg-out">CLIP</span></div>
+            <div class="art-caption" data-es="OSCILOSCOPIO · CLIPPING" data-en="OSCILLOSCOPE · CLIPPING">OSCILOSCOPIO · CLIPPING</div>
             <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
@@ -253,7 +264,9 @@
             <div class="tag-list"><span>PYTHON</span><span>OLLAMA</span><span>TELEGRAM</span></div>
           </div>
           <div class="project-art art-jarvis">
-            <img src="jarvis-neutral.png" alt="J.A.R.V.I.S. Assistant" loading="lazy">
+            <canvas id="jarvisEyesCanvas" aria-label="Interactive J.A.R.V.I.S. animated eyes"></canvas>
+            <span class="art-corner-hud" id="jarvisHud">ONLINE · OLLAMA</span>
+            <div class="art-caption" data-es="OJOS REACTIVOS · MUEVE EL CURSOR" data-en="REACTIVE EYES · MOVE CURSOR">OJOS REACTIVOS · MUEVE EL CURSOR</div>
             <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
@@ -284,24 +297,26 @@
   </footer>
 
   <div class="project-overlay" id="projectOverlay" aria-hidden="true">
-    <div class="panel-backdrop" data-close></div>
+    <div class="overlay-backdrop" data-close></div>
     <div class="project-panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
-      <div class="panel-bar">
-        <span id="panelCount">01 / 05</span>
-        <div class="panel-nav">
-          <button type="button" id="prevProject" aria-label="Previous project">←</button>
-          <button type="button" id="nextProject" aria-label="Next project">→</button>
-          <button type="button" id="closePanel" aria-label="Close project">×</button>
-        </div>
+      <div class="panel-top">
+        <div class="panel-kicker"><span id="panelNumber">01</span><b id="panelCategory"></b></div>
+        <button type="button" class="close-panel" id="closePanel" aria-label="Close project">
+          <span data-es="CERRAR" data-en="CLOSE">CERRAR</span><span class="close-x">×</span>
+        </button>
       </div>
       <div class="panel-scroll">
-        <div class="panel-header">
-          <span class="panel-number" id="panelNumber">01</span>
-          <div class="panel-category" id="panelCategory"></div>
+        <div class="panel-heading">
           <h2 id="panelTitle"></h2>
-          <p id="panelDescription"></p>
+          <span class="panel-count" id="panelCount">01 / 05</span>
         </div>
-        <div id="panelContent"></div>
+        <p class="panel-description" id="panelDescription"></p>
+        <div class="panel-content" id="panelContent"></div>
+        <div class="panel-footer">
+          <button type="button" id="prevProject" data-es="← Anterior" data-en="← Previous">← Anterior</button>
+          <span class="panel-footer-mid">ESC · ← →</span>
+          <button type="button" id="nextProject" data-es="Siguiente →" data-en="Next →">Siguiente →</button>
+        </div>
       </div>
     </div>
   </div>
