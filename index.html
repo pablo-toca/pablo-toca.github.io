@@ -193,7 +193,6 @@
             <canvas id="brainCanvas" aria-label="Interactive 3D brain and VIM target animation"></canvas>
             <span class="art-corner-hud" id="brainHud">VIM · 3D MNI</span>
             <div class="mri-label" data-es="CEREBRO 3D · MUEVE EL CURSOR" data-en="3D BRAIN · MOVE CURSOR">CEREBRO 3D · MUEVE EL CURSOR</div>
-            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
@@ -201,7 +200,7 @@
         <button class="project-row" type="button" data-open="eye">
           <div class="project-number">02 <span> / 05</span></div>
           <div class="project-main">
-            <div class="project-type" data-es="VISIÓN POR COMPUTADOR &lt;b&gt;·&lt;/b&gt; ACCESIBILIDAD" data-en="COMPUTER VISION &lt;b&gt;·&lt;/b&gt; ACCESSIBILITY">VISIÓN POR COMPUTADOR <b>·</b> ACCESIBILIDAD</div>
+            <div class="project-type"><span data-es="VISIÓN POR COMPUTADOR &lt;b&gt;·&lt;/b&gt; ACCESIBILIDAD" data-en="COMPUTER VISION &lt;b&gt;·&lt;/b&gt; ACCESSIBILITY">VISIÓN POR COMPUTADOR <b>·</b> ACCESIBILIDAD</span> <span class="status-pill" data-es="EN CURSO" data-en="IN PROGRESS">EN CURSO</span></div>
             <h3>Eye <em>Tracker</em></h3>
             <p data-es="Control del ordenador sin manos usando una webcam: seguimiento de la mirada, parpadeos como clic y control por postura." data-en="Hands-free computer control using a webcam: gaze tracking, blink-to-click and head-tilt controls.">Control del ordenador sin manos usando una webcam: seguimiento de la mirada, parpadeos como clic y control por postura.</p>
             <div class="tag-list"><span>PYTHON</span><span>MEDIAPIPE</span><span>OPENCV</span></div>
@@ -209,7 +208,6 @@
           <div class="project-art art-eye">
             <canvas id="faceTrackerCanvas" aria-label="Interactive face and iris tracking animation"></canvas>
             <span class="art-corner-hud" id="gazeHud">IRIS +0.00, +0.00</span>
-            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
@@ -228,7 +226,6 @@
             <div class="lab-orbit orbit-b"><span class="orbit-node node-alt"></span></div>
             <div class="lab-core">B<br><small>LAB</small></div>
             <div class="art-caption" data-es="DEUSTO BIOTECH" data-en="DEUSTO BIOTECH">DEUSTO BIOTECH</div>
-            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
@@ -250,7 +247,6 @@
             </svg>
             <div class="scope-legend"><span class="leg-in">IN</span><span class="leg-out">CLIP</span></div>
             <div class="art-caption" data-es="OSCILOSCOPIO · CLIPPING" data-en="OSCILLOSCOPE · CLIPPING">OSCILOSCOPIO · CLIPPING</div>
-            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
@@ -258,7 +254,7 @@
         <button class="project-row" type="button" data-open="jarvis">
           <div class="project-number">05 <span> / 05</span></div>
           <div class="project-main">
-            <div class="project-type" data-es="ASISTENTE DE VOZ &lt;b&gt;·&lt;/b&gt; IA LOCAL" data-en="VOICE ASSISTANT &lt;b&gt;·&lt;/b&gt; LOCAL AI">ASISTENTE DE VOZ <b>·</b> IA LOCAL</div>
+            <div class="project-type"><span data-es="ASISTENTE DE VOZ &lt;b&gt;·&lt;/b&gt; IA LOCAL" data-en="VOICE ASSISTANT &lt;b&gt;·&lt;/b&gt; LOCAL AI">ASISTENTE DE VOZ <b>·</b> IA LOCAL</span> <span class="status-pill" data-es="EN CURSO" data-en="IN PROGRESS">EN CURSO</span></div>
             <h3>J.A.R.V.I.S. <em>Assistant</em></h3>
             <p data-es="Asistente personal en Python con ojos animados, modo estudio (SM-2), Telegram e IA local con Ollama." data-en="Personal Python assistant with animated eyes, study mode (SM-2), Telegram remote access and local AI with Ollama.">Asistente personal en Python con ojos animados, modo estudio (SM-2), Telegram e IA local con Ollama.</p>
             <div class="tag-list"><span>PYTHON</span><span>OLLAMA</span><span>TELEGRAM</span></div>
@@ -267,26 +263,39 @@
             <canvas id="jarvisEyesCanvas" aria-label="Interactive J.A.R.V.I.S. animated eyes"></canvas>
             <span class="art-corner-hud" id="jarvisHud">ONLINE · OLLAMA</span>
             <div class="art-caption" data-es="OJOS REACTIVOS · MUEVE EL CURSOR" data-en="REACTIVE EYES · MOVE CURSOR">OJOS REACTIVOS · MUEVE EL CURSOR</div>
-            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
       </div>
+          <div class="next-steps">
+        <div class="next-steps-label">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-es="EN CURSO · SIGUIENTES PASOS" data-en="IN PROGRESS · NEXT STEPS">EN CURSO · SIGUIENTES PASOS</span>
+        </div>
+        <div class="next-steps-grid">
+          <p data-es="<strong>Eye Tracker:</strong> reducir el error medio y el ruido del cursor con webcam convencional sin depender de infrarrojos." data-en="<strong>Eye Tracker:</strong> cutting down average error and cursor jitter on a standard webcam without infrared hardware."><strong>Eye Tracker:</strong> reducir el error medio y el ruido del cursor con webcam convencional sin depender de infrarrojos.</p>
+          <p data-es="<strong>J.A.R.V.I.S. Assistant:</strong> mejorar la integración de voz local, el modo estudio (SM-2) y la conexión con el resto de herramientas." data-en="<strong>J.A.R.V.I.S. Assistant:</strong> improving local voice integration, study mode (SM-2) and connections with other tools."><strong>J.A.R.V.I.S. Assistant:</strong> mejorar la integración de voz local, el modo estudio (SM-2) y la conexión con el resto de herramientas.</p>
+        </div>
+      </div>
     </section>
 
     <section class="contact-section page-width reveal" id="contact">
-      <div class="section-top">
-        <div>
-          <div class="section-kicker" data-es="04 / CONTACTO" data-en="04 / CONTACT">04 / CONTACTO</div>
-          <h2 data-es="¿Hablamos?" data-en="Let's <em>talk.</em>">¿Hablamos?</h2>
-        </div>
-        <p data-es="Abierto a colaborar en proyectos de ingeniería biomédica, imagen médica, software o investigación." data-en="Open to collaborating on biomedical engineering, medical imaging, software or research projects.">Abierto a colaborar en proyectos de ingeniería biomédica, imagen médica, software o investigación.</p>
+      <div class="contact-top">
+        <div class="section-kicker" data-es="04 / CONTACTO" data-en="04 / CONTACT">04 / CONTACTO</div>
+        <span class="contact-coordinate">43.2630° N · 2.9350° W</span>
       </div>
-      <div class="contact-actions">
-        <a class="button button-primary" href="mailto:pablotocagutierrez@gmail.com">pablotocagutierrez@gmail.com <b>↗</b></a>
-        <button class="button button-ghost" id="copyEmail" type="button" data-es="Copiar email" data-en="Copy email">Copiar email</button>
-        <a class="under-link" href="https://www.linkedin.com/in/pablo-toca-guti%C3%A9rrez-6119903b3/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
-        <a class="under-link" href="https://github.com/pablo-toca" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+      <h2 data-es="¿<em>Hablamos?</em>" data-en="Let's <em>talk.</em>">¿<em>Hablamos?</em></h2>
+      <div class="contact-bottom">
+        <p data-es="Abierto a colaborar en proyectos de ingeniería biomédica, imagen médica, software o investigación." data-en="Open to collaborating on biomedical engineering, medical imaging, software or research projects.">Abierto a colaborar en proyectos de ingeniería biomédica, imagen médica, software o investigación.</p>
+        <div class="email-actions">
+          <a class="email-link" href="mailto:pablotocagutierrez@gmail.com">pablotocagutierrez@gmail.com<span>↗</span></a>
+          <button class="copy-email" id="copyEmail" type="button" data-es="Copiar email" data-en="Copy email">Copiar email</button>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/pablo-toca-guti%C3%A9rrez-6119903b3/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+        <a href="https://github.com/pablo-toca" target="_blank" rel="noopener">GITHUB ↗</a>
+        <span data-es="BILBAO · ESPAÑA" data-en="BILBAO · SPAIN">BILBAO · ESPAÑA</span>
       </div>
     </section>
   </main>
