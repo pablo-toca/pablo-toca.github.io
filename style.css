@@ -17,7 +17,6 @@ button{font:inherit;color:inherit}
 button:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 ::selection{background:var(--ink);color:var(--bg)}
 .noise{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-.ambient-glow{display:none}
 .page-width{width:min(1120px,calc(100% - 72px));margin-inline:auto}
 
 /* Scroll reveal */
@@ -180,8 +179,6 @@ h1 em{font-style:italic;color:var(--cyan);font-weight:500}
 .scope-legend .leg-in{color:#a7c4b5}
 .scope-legend .leg-out{color:#e0623e}
 
-.projects-foot{display:flex;justify-content:space-between;gap:15px;padding-top:16px;color:var(--faint);font-size:10.5px}
-.projects-foot b{color:var(--cyan)}
 
 /* Card 05: J.A.R.V.I.S. Assistant */
 .art-jarvis{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#0e192d 0%,#060b14 78%)}
@@ -311,7 +308,6 @@ h1 em{font-style:italic;color:var(--cyan);font-weight:500}
   .project-type{font-size:9.5px}
   .tag-list{margin-top:9px}
   .tag-list span{font-size:9.5px;padding:4px 7px}
-  .projects-foot{font-size:10px;line-height:1.5;flex-direction:column;gap:6px}
   .contact-section{padding-block:62px 42px}
   .contact-section h2{font-size:clamp(38px,10.5vw,56px);margin-block:17px 22px}
   .contact-bottom{display:block}
@@ -451,14 +447,8 @@ h1 em{font-style:italic;color:var(--cyan);font-weight:500}
   a{text-decoration:none!important;color:#1c1a17!important}
 }
 
-.art-web img,
-.art-pedal img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
 
 /* In-progress badge on project cards */
 .status-pill{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:2px 7px;border:1px solid rgba(43,76,63,.35);background:rgba(43,76,63,.08);color:var(--amber);font:9px/1.3 var(--mono);letter-spacing:.08em;vertical-align:middle}
 .status-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);animation:statusPulse 2.4s ease-in-out infinite}
+.status-pill[hidden]{display:none}
