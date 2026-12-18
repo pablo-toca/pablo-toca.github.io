@@ -86,6 +86,7 @@
     },
     eye: {
       num: '02',
+      inProgress: true,
       title: 'Eye Tracker',
       tags: ['PYTHON', 'MEDIAPIPE', 'OPENCV', 'UI AUTOMATION'],
       es: {
@@ -219,6 +220,7 @@
     },
     jarvis: {
       num: '05',
+      inProgress: true,
       title: 'J.A.R.V.I.S. Assistant',
       tags: ['PYTHON', 'OLLAMA', 'TELEGRAM', 'GEMINI', 'PYTEST'],
       es: {
@@ -303,6 +305,11 @@
     const total = String(Object.keys(projects).length).padStart(2, '0');
     $('#panelCount').textContent = `${project.num} / ${total}`;
     $('#panelCategory').textContent = content.category;
+    const panelStatus = $('#panelStatus');
+    if (panelStatus) {
+      panelStatus.hidden = !project.inProgress;
+      panelStatus.textContent = language === 'es' ? 'EN CURSO' : 'IN PROGRESS';
+    }
     $('#panelTitle').textContent = project.title;
     $('#panelDescription').textContent = content.description;
 
