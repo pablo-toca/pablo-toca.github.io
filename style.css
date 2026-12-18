@@ -185,10 +185,10 @@ h1 em{font-style:italic;color:var(--cyan);font-weight:500}
 
 /* Card 05: J.A.R.V.I.S. Assistant */
 .art-jarvis{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#0e192d 0%,#060b14 78%)}
-.art-jarvis img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.92;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s}
-.project-row:hover .art-jarvis img{transform:scale(1.03);opacity:1}
-.art-jarvis::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,11,20,.82) 0%,rgba(6,11,20,.1) 42%,transparent 100%);pointer-events:none}
-.art-jarvis .art-caption{color:#dcd5c7}
+.art-jarvis canvas{position:relative;z-index:1;display:block;width:100%;height:100%}
+.art-jarvis .art-corner-hud{left:11px;right:auto;top:9px;color:#8ee8ff;border-color:rgba(86,214,255,.35);background:rgba(6,11,20,.78);z-index:3}
+.art-jarvis .art-corner{color:#8ee8ff;z-index:3}
+.art-jarvis .art-caption{color:#dcd5c7;z-index:3}
 
 /* Vídeo único a ancho completo dentro del modal */
 .detail-gallery figure:only-child{grid-column:1 / -1}
@@ -459,6 +459,6 @@ h1 em{font-style:italic;color:var(--cyan);font-weight:500}
   object-fit: cover;
 }
 
-.art-jarvis canvas{display:block;width:100%;height:100%}
-.art-jarvis .art-corner-hud{left:11px;right:auto;top:9px;color:#8ee8ff;border-color:rgba(86,214,255,.35);background:rgba(6,11,20,.78)}
-.art-jarvis .art-corner{color:#8ee8ff}
+/* In-progress badge on project cards */
+.status-pill{display:inline-flex;align-items:center;gap:5px;margin-left:6px;padding:2px 7px;border:1px solid rgba(43,76,63,.35);background:rgba(43,76,63,.08);color:var(--amber);font:9px/1.3 var(--mono);letter-spacing:.08em;vertical-align:middle}
+.status-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);animation:statusPulse 2.4s ease-in-out infinite}
