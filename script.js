@@ -235,11 +235,11 @@
           }
         ],
         images: [
-          ['img/jarvis-neutral.png', 'Expresión neutral / escuchando con el arranque completo del sistema e IA local activa.'],
-          ['img/jarvis-feliz.png', 'Expresión feliz / atento en modo escucha.']
+          ['jarvis-neutral.png', 'Expresión neutral / escuchando con el arranque completo del sistema e IA local activa.'],
+          ['jarvis-feliz.png', 'Expresión feliz / atento en modo escucha.']
         ],
         videos: [
-          ['videos/jarvis-demo.mp4', 'Demo interactuando por voz y botones con J.A.R.V.I.S. (con audio).', 'img/jarvis-neutral.png', true]
+          ['jarvis-demo.mp4', 'Demo interactuando por voz y botones con J.A.R.V.I.S. (con audio).', 'jarvis-neutral.png', true]
         ],
         links: [
           ['Repositorio en GitHub', 'https://github.com/pablo-toca/jarvis-assistant'],
@@ -260,11 +260,11 @@
           }
         ],
         images: [
-          ['img/jarvis-neutral.png', 'Neutral / listening expression showing full system startup and active local AI.'],
-          ['img/jarvis-feliz.png', 'Happy / attentive expression in listening mode.']
+          ['jarvis-neutral.png', 'Neutral / listening expression showing full system startup and active local AI.'],
+          ['jarvis-feliz.png', 'Happy / attentive expression in listening mode.']
         ],
         videos: [
-          ['videos/jarvis-demo.mp4', 'Live demo interacting with J.A.R.V.I.S. via voice and quick actions (with audio).', 'img/jarvis-neutral.png', true]
+          ['jarvis-demo.mp4', 'Live demo interacting with J.A.R.V.I.S. via voice and quick actions (with audio).', 'jarvis-neutral.png', true]
         ],
         links: [
           ['GitHub repository', 'https://github.com/pablo-toca/jarvis-assistant'],
