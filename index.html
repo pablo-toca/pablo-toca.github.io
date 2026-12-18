@@ -5,10 +5,14 @@
   <meta name="description" content="Pablo Toca — Biomedical Engineering, research, computer vision and technology projects.">
   <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f4f1ea'/%3E%3Crect x='4' y='4' width='56' height='56' rx='8' fill='none' stroke='%23b84a2c' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23b84a2c'%3EPT%3C/text%3E%3C/svg%3E">
+  <link rel="canonical" href="https://TU-DOMINIO/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://TU-DOMINIO/">
   <meta property="og:title" content="Pablo Toca — Biomedical Engineering">
   <meta property="og:description" content="Estudiante de Ingeniería Biomédica en la Universidad de Deusto. Proyectos de imagen médica, visión por computador y electrónica.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="foto.jpg">
+  <meta property="og:image" content="https://TU-DOMINIO/foto.jpg">
   <title>Pablo Toca — Biomedical Engineering</title>
   <script type="application/ld+json">
   {
@@ -193,6 +197,7 @@
             <canvas id="brainCanvas" aria-label="Interactive 3D brain and VIM target animation"></canvas>
             <span class="art-corner-hud" id="brainHud">VIM · 3D MNI</span>
             <div class="mri-label" data-es="CEREBRO 3D · MUEVE EL CURSOR" data-en="3D BRAIN · MOVE CURSOR">CEREBRO 3D · MUEVE EL CURSOR</div>
+            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
@@ -208,6 +213,7 @@
           <div class="project-art art-eye">
             <canvas id="faceTrackerCanvas" aria-label="Interactive face and iris tracking animation"></canvas>
             <span class="art-corner-hud" id="gazeHud">IRIS +0.00, +0.00</span>
+            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
@@ -226,6 +232,7 @@
             <div class="lab-orbit orbit-b"><span class="orbit-node node-alt"></span></div>
             <div class="lab-core">B<br><small>LAB</small></div>
             <div class="art-caption" data-es="DEUSTO BIOTECH" data-en="DEUSTO BIOTECH">DEUSTO BIOTECH</div>
+            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
@@ -247,6 +254,7 @@
             </svg>
             <div class="scope-legend"><span class="leg-in">IN</span><span class="leg-out">CLIP</span></div>
             <div class="art-caption" data-es="OSCILOSCOPIO · CLIPPING" data-en="OSCILLOSCOPE · CLIPPING">OSCILOSCOPIO · CLIPPING</div>
+            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
@@ -263,6 +271,7 @@
             <canvas id="jarvisEyesCanvas" aria-label="Interactive J.A.R.V.I.S. animated eyes"></canvas>
             <span class="art-corner-hud" id="jarvisHud">ONLINE · OLLAMA</span>
             <div class="art-caption" data-es="OJOS REACTIVOS · MUEVE EL CURSOR" data-en="REACTIVE EYES · MOVE CURSOR">OJOS REACTIVOS · MUEVE EL CURSOR</div>
+            <div class="art-corner" data-es="VER CASO ↗" data-en="OPEN CASE ↗">VER CASO ↗</div>
           </div>
           <span class="row-arrow">↗</span>
         </button>
@@ -284,7 +293,7 @@
         <div class="section-kicker" data-es="04 / CONTACTO" data-en="04 / CONTACT">04 / CONTACTO</div>
         <span class="contact-coordinate">43.2630° N · 2.9350° W</span>
       </div>
-      <h2 data-es="<em>¿Hablamos?</em>" data-en="Let's <em>talk.</em>">¿<em>Hablamos?</em></h2>
+      <h2 data-es="¿<em>Hablamos?</em>" data-en="Let's <em>talk.</em>">¿<em>Hablamos?</em></h2>
       <div class="contact-bottom">
         <p data-es="Abierto a colaborar en proyectos de ingeniería biomédica, imagen médica, software o investigación." data-en="Open to collaborating on biomedical engineering, medical imaging, software or research projects.">Abierto a colaborar en proyectos de ingeniería biomédica, imagen médica, software o investigación.</p>
         <div class="email-actions">
@@ -303,13 +312,14 @@
   <footer class="site-footer page-width">
     <span>© 2026 Pablo Toca</span>
     <span data-es="Bilbao · Ingeniería Biomédica" data-en="Bilbao · Biomedical Engineering">Bilbao · Ingeniería Biomédica</span>
+    <a href="#home" data-es="↑ Arriba" data-en="↑ Top">↑ Arriba</a>
   </footer>
 
   <div class="project-overlay" id="projectOverlay" aria-hidden="true">
     <div class="overlay-backdrop" data-close></div>
     <div class="project-panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
       <div class="panel-top">
-        <div class="panel-kicker"><span id="panelNumber">01</span><b id="panelCategory"></b></div>
+        <div class="panel-kicker"><span id="panelNumber">01</span><b id="panelCategory"></b><span class="status-pill" id="panelStatus" hidden>EN CURSO</span></div>
         <button type="button" class="close-panel" id="closePanel" aria-label="Close project">
           <span data-es="CERRAR" data-en="CLOSE">CERRAR</span><span class="close-x">×</span>
         </button>
@@ -340,6 +350,8 @@
     <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next image">→</button>
   </div>
 
+  <script data-goatcounter="https://pablo-toca.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
