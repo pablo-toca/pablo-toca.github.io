@@ -1528,4 +1528,171 @@
     updateFilterUI();
   });
 
+
+  // Interactive glowing cyan J.A.R.V.I.S. eyes animation
+  const jarvisCanvas = $('#jarvisEyesCanvas');
+  const jarvisHud = $('#jarvisHud');
+  if (jarvisCanvas) {
+    const jctx = jarvisCanvas.getContext('2d');
+    const jContainer = jarvisCanvas.parentElement;
+
+    const jState = {
+      tx: 0, ty: 0,
+      cx: 0, cy: 0,
+      hover: false,
+      blink: 0,
+      nextBlink: 2.6,
+      blinkPhase: -1,
+      time: 0
+    };
+
+    let jw = 320, jh = 172, jdpr = 1;
+    function resizeJarvis() {
+      const rect = jContainer.getBoundingClientRect();
+      jw = Math.max(120, rect.width);
+      jh = Math.max(100, rect.height);
+      jdpr = Math.min(window.devicePixelRatio || 1, 2);
+      jarvisCanvas.width = Math.round(jw * jdpr);
+      jarvisCanvas.height = Math.round(jh * jdpr);
+      jctx.setTransform(jdpr, 0, 0, jdpr, 0, 0);
+    }
+    resizeJarvis();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(resizeJarvis).observe(jContainer);
+    } else {
+      window.addEventListener('resize', resizeJarvis);
+    }
+
+    jContainer.addEventListener('pointermove', event => {
+      const rect = jContainer.getBoundingClientRect();
+      jState.tx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+      jState.ty = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+      jState.hover = true;
+    });
+    jContainer.addEventListener('pointerleave', () => {
+      jState.hover = false;
+    });
+    jContainer.addEventListener('pointerdown', () => {
+      if (jState.blinkPhase < 0) jState.blinkPhase = 0;
+    });
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.lineTo(x + w - rad, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+      ctx.lineTo(x + w, y + h - rad);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      ctx.lineTo(x + rad, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+      ctx.lineTo(x, y + rad);
+      ctx.quadraticCurveTo(x, y, x + rad, y);
+      ctx.closePath();
+    }
+
+    function drawJarvis(dt) {
+      jState.time += dt;
+
+      if (!jState.hover && !reducedMotion) {
+        jState.tx = Math.sin(jState.time * 0.72) * 0.48;
+        jState.ty = Math.cos(jState.time * 0.44) * 0.25;
+      }
+
+      const lerp = reducedMotion ? 1 : 0.14;
+      jState.cx += (jState.tx - jState.cx) * lerp;
+      jState.cy += (jState.ty - jState.cy) * lerp;
+
+      if (!reducedMotion) {
+        jState.nextBlink -= dt;
+        if (jState.nextBlink <= 0 && jState.blinkPhase < 0) {
+          jState.blinkPhase = 0;
+          jState.nextBlink = 2.8 + Math.random() * 2.6;
+        }
+        if (jState.blinkPhase >= 0) {
+          jState.blinkPhase += dt * 8.2;
+          if (jState.blinkPhase >= Math.PI) {
+            jState.blink = 0;
+            jState.blinkPhase = -1;
+          } else {
+            jState.blink = Math.sin(jState.blinkPhase);
+          }
+        }
+      }
+
+      jctx.clearRect(0, 0, jw, jh);
+
+      const cx = jw * 0.5;
+      const cy = jh * 0.48;
+      const eyeW = Math.min(54, jw * 0.14);
+      const baseH = eyeW * 0.82;
+      const breathe = 1 + Math.sin(jState.time * 2.2) * 0.04;
+      const eyeH = Math.max(4, baseH * (1 - jState.blink * 0.9) * breathe);
+      const gap = eyeW * 0.68;
+
+      const shiftX = jState.cx * (jw * 0.075);
+      const shiftY = jState.cy * (jh * 0.06);
+
+      // Subtle ambient visor grid
+      jctx.strokeStyle = 'rgba(86, 214, 255, 0.06)';
+      jctx.lineWidth = 1;
+      for (let gx = 20; gx < jw; gx += 26) {
+        jctx.beginPath();
+        jctx.moveTo(gx, 0);
+        jctx.lineTo(gx, jh);
+        jctx.stroke();
+      }
+
+      [-1, 1].forEach(side => {
+        const ex = cx + side * (eyeW * 0.5 + gap * 0.5) + shiftX;
+        const ey = cy + shiftY;
+        const x = ex - eyeW * 0.5;
+        const y = ey - eyeH * 0.5;
+        const radius = Math.min(16, eyeW * 0.34, eyeH * 0.48);
+
+        // Soft outer cyan glow
+        jctx.save();
+        jctx.shadowColor = 'rgba(86, 214, 255, 0.85)';
+        jctx.shadowBlur = 22;
+        const grad = jctx.createLinearGradient(x, y, x, y + eyeH);
+        grad.addColorStop(0, '#c8f6ff');
+        grad.addColorStop(0.35, '#7de5ff');
+        grad.addColorStop(1, '#3bc3eb');
+        jctx.fillStyle = grad;
+        roundRectPath(jctx, x, y, eyeW, eyeH, radius);
+        jctx.fill();
+        jctx.restore();
+
+        // Crisp inner specular highlight
+        if (eyeH > 12) {
+          jctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+          roundRectPath(jctx, x + eyeW * 0.14, y + eyeH * 0.14, eyeW * 0.34, eyeH * 0.2, 6);
+          jctx.fill();
+        }
+      });
+
+      if (jarvisHud) {
+        jarvisHud.textContent = jState.hover ? 'TRACKING · ACTIVE' : 'ONLINE · OLLAMA';
+      }
+    }
+
+    let jarvisVisible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        jarvisVisible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.01 }).observe(jContainer);
+    }
+    let jLast = performance.now();
+    function jarvisLoop(now) {
+      const dt = Math.min(0.05, (now - jLast) / 1000);
+      jLast = now;
+      if (jarvisVisible && !document.hidden && !overlay?.classList.contains('open')) {
+        drawJarvis(dt);
+      }
+      if (!reducedMotion) requestAnimationFrame(jarvisLoop);
+    }
+    drawJarvis(0);
+    if (!reducedMotion) requestAnimationFrame(jarvisLoop);
+  }
+
 })();
